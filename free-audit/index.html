@@ -311,6 +311,11 @@
   var qs = new URLSearchParams(location.search);
   // ?api= lets the page be tested against a local server.
   var API = (qs.get("api") || "https://onboarding.uscale.co.uk").replace(/\/$/, "");
+  // The server sleeps when idle and takes ~1 min to wake. Wake it as soon as the
+  // page opens (and again when they start typing) so the form saves instantly.
+  function wake() { fetch(API + "/", { mode: "no-cors", cache: "no-store" }).catch(function () {}); }
+  wake();
+  document.addEventListener("focusin", function once() { wake(); document.removeEventListener("focusin", once); });
   var form = document.getElementById("auditForm");
   var btn = document.getElementById("submitBtn");
   var formError = document.getElementById("formError");
