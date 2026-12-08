@@ -8,25 +8,23 @@
 <meta property="og:title" content="Uscale — Scale faster with paid ads and high performing creative">
 <meta property="og:description" content="We build creative and campaigns that bring in customers at scale.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#0A100D">
+<meta name="theme-color" content="#0F1714">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<link rel="preconnect" href="https://api.fontshare.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --ink: #0A100D;
-    --panel: #0E1613;
-    --bone: #EDEAE0;
-    --sage: #94A49B;
+    --ink: #0F1714;
+    --panel: #141E1A;
+    --bone: #EEF2EF;
+    --sage: #A9B8B0;
     --green: #2CC37B;
-    --hair: rgba(237, 234, 224, 0.11);
-    --hair-strong: rgba(237, 234, 224, 0.22);
-    --display: "Cabinet Grotesk", "Satoshi", system-ui, sans-serif;
-    --body: "Satoshi", system-ui, -apple-system, sans-serif;
-    --mono: "Spline Sans Mono", ui-monospace, "SF Mono", monospace;
+    --hair: #22332B;
+    --hair-strong: #26392F;
+    --display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    --body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    --mono: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
     --max: 1160px;
   }
 
@@ -54,7 +52,7 @@
   :focus-visible {
     outline: 2px solid var(--green);
     outline-offset: 3px;
-    border-radius: 2px;
+    border-radius: 14px;
   }
 
   .skip-link {
@@ -72,10 +70,10 @@
 
   .eyebrow {
     font-family: var(--mono);
-    font-size: 0.75rem;
+    font-size: 0.8125rem;
     font-weight: 500;
-    letter-spacing: 0.24em;
-    text-transform: uppercase;
+    letter-spacing: 0;
+    
     color: var(--sage);
     display: flex;
     align-items: center;
@@ -115,7 +113,7 @@
     will-change: transform;
     min-height: 48px;
   }
-  .btn-solid { background: var(--green); color: #07130C; }
+  .btn-solid { background: var(--green); color: #06120C; }
   .btn-solid:hover { background: #3FD68C; }
   .btn-ghost { background: transparent; color: var(--bone); border-color: var(--hair-strong); }
   .btn-ghost:hover { border-color: var(--green); color: var(--green); }
@@ -124,7 +122,7 @@
   /* ————— Nav ————— */
   .nav {
     position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    background: rgba(10, 16, 13, 0.82);
+    background: rgba(15, 23, 20, 0.82);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--hair);
@@ -165,7 +163,7 @@
     position: fixed; left: 22px; bottom: 20px; z-index: 90;
     font-family: var(--mono);
     font-size: 0.6875rem;
-    letter-spacing: 0.14em;
+    letter-spacing: 0;
     color: var(--sage);
     display: none;
     align-items: center;
@@ -214,7 +212,8 @@
     border-top: 1px solid var(--hair);
     margin-top: clamp(48px, 8vh, 84px);
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 640px;
   }
   .counter {
     padding: 26px clamp(18px, 2.6vw, 38px);
@@ -232,12 +231,11 @@
   .counter .k {
     margin-top: 8px;
     font-family: var(--mono);
-    font-size: 0.6875rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
+    font-size: 0.8125rem;
+    letter-spacing: 0;
+    
     color: var(--sage);
-    max-width: 30ch;
-  }
+    max-width: 30ch; font-weight: 600}
   @media (max-width: 700px) {
     .counters { grid-template-columns: 1fr; }
     .counter { border-left: 0; border-top: 1px solid var(--hair); padding-left: 0; }
@@ -254,11 +252,10 @@
   }
   .svc-panel .idx, .case-card .sector {
     font-family: var(--mono);
-    font-size: 0.6875rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--sage);
-  }
+    font-size: 0.8125rem;
+    letter-spacing: 0;
+    
+    color: var(--sage); font-weight: 600}
   .svc-panel .idx em { font-style: normal; color: var(--green); }
   .svc-panel h3 {
     font-size: clamp(1.5rem, 2.2vw, 2rem);
@@ -305,12 +302,11 @@
   }
   .case-card .metric .mk {
     font-family: var(--mono);
-    font-size: 0.625rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font-size: 0.8125rem;
+    letter-spacing: 0;
+    
     color: var(--sage);
-    margin-top: 4px;
-  }
+    margin-top: 4px; font-weight: 600}
 
   /* ————— Process ————— */
   .process-grid { display: grid; gap: 20px; margin-top: 40px; }
@@ -323,7 +319,7 @@
     font-family: var(--mono);
     font-weight: 600;
     font-size: 0.8125rem;
-    letter-spacing: 0.1em;
+    letter-spacing: 0;
     color: var(--green);
   }
   .step h3 { font-size: 1.4rem; font-weight: 800; margin-top: 14px; letter-spacing: -0.01em; }
@@ -354,16 +350,15 @@
   }
   .values .vk {
     font-family: var(--mono);
-    font-size: 0.6875rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
+    font-size: 0.8125rem;
+    letter-spacing: 0;
+    
     color: var(--sage);
-    margin-right: 8px;
-  }
+    margin-right: 8px; font-weight: 600}
   .values .chip {
     font-family: var(--mono);
     font-size: 0.75rem;
-    letter-spacing: 0.08em;
+    letter-spacing: 0;
     color: var(--bone);
     border: 1px solid var(--hair-strong);
     padding: 7px 14px;
@@ -386,10 +381,10 @@
   .foot-grid .logo img { height: 24px; }
   .foot-col h4 {
     font-family: var(--mono);
-    font-size: 0.6875rem;
+    font-size: 0.8125rem;
     font-weight: 500;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
+    letter-spacing: 0;
+    
     color: var(--sage);
     margin-bottom: 16px;
   }
@@ -535,7 +530,7 @@
     html.js.motion .process-line .mark {
       font-family: var(--mono);
       font-size: 0.8125rem;
-      letter-spacing: 0.1em;
+      letter-spacing: 0;
       color: var(--sage);
       padding: min(14px, 1.4vh) 0;
       transition: color 300ms ease;
@@ -575,12 +570,12 @@
   .cs-logo { display: block; width: auto; max-width: 100%; filter: invert(1); mix-blend-mode: screen; }
   .cs-logo.tall { height: 84px; margin: -14px 0; }
   .cs-logo.wide { height: 38px; }
-  .cs-sector { font-family: var(--mono); font-size: 0.6875rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--sage); }
+  .cs-sector { font-family: var(--mono); font-size: 0.8125rem; letter-spacing: 0;  color: var(--sage); font-weight: 600}
   .cs-services { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
   .cs-services li { font-size: 0.85rem; padding: 6px 12px; border: 1px solid var(--hair-strong); color: var(--bone); }
   .cs-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--hair); }
   .cs-metric .mv { font-family: var(--mono); font-weight: 600; font-size: clamp(1.7rem, 3vw, 2.4rem); letter-spacing: -0.02em; line-height: 1.05; color: var(--green); }
-  .cs-metric .mk { font-family: var(--mono); font-size: 0.6875rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sage); margin-top: 8px; }
+  .cs-metric .mk { font-family: var(--mono); font-size: 0.8125rem; letter-spacing: 0;  color: var(--sage); margin-top: 8px; font-weight: 600}
   @media (max-width: 760px) { .cs-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .cs-reel {
     overflow: hidden; margin: 28px calc(-1 * clamp(24px, 3vw, 44px)) 0; padding: 4px 0;
@@ -602,7 +597,7 @@
 </style>
 <style id="booking-style">
 /* Booking pop-up */
-.bk-modal { --panel-2: #122019; --green-bg: rgba(44, 195, 123, 0.12); --green-ink: #07130C; --error: #F08C77; --error-line: #E36A52; margin: auto; width: min(560px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 1px solid var(--hair-strong); border-radius: 2px; background: var(--panel); color: var(--bone); overflow: auto; }
+.bk-modal { --panel-2: #1A2621; --green-bg: rgba(44, 195, 123, 0.12); --green-ink: #06120C; --error: #F08C77; --error-line: #E36A52; margin: auto; width: min(560px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 1px solid var(--hair-strong); border-radius: 14px; background: var(--panel); color: var(--bone); overflow: auto; }
 .bk-modal::backdrop { background: rgba(4, 8, 6, 0.72); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
 .book-in { position: relative; padding: 32px; display: grid; gap: 16px; }
 .bk-modal h2 { font-size: 1.9rem; line-height: 1.1; padding-right: 36px; }
@@ -610,12 +605,12 @@
 .bk-modal .muted { color: var(--sage); }
 .book-pkg-none { font-size: 0.93rem; color: var(--sage); }
 .book-pkg-none a { color: var(--green); text-underline-offset: 3px; }
-.book-x { position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; display: grid; place-items: center; background: transparent; border: 1px solid var(--hair-strong); border-radius: 2px; color: var(--bone); font-size: 1.4rem; line-height: 1; cursor: pointer; }
+.book-x { position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; display: grid; place-items: center; background: transparent; border: 1px solid var(--hair-strong); border-radius: 14px; color: var(--bone); font-size: 1.4rem; line-height: 1; cursor: pointer; }
 .book-x:hover { border-color: var(--green); color: var(--green); }
 .book-x:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
-.book-pkg { background: var(--panel-2); border: 1px solid var(--hair); border-radius: 2px; padding: 14px 16px; display: grid; gap: 8px; }
+.book-pkg { background: var(--panel-2); border: 1px solid var(--hair); border-radius: 14px; padding: 14px 16px; display: grid; gap: 8px; }
 .book-pkg-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-.book-pkg-head span, .book-pkg-total span { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sage); }
+.book-pkg-head span, .book-pkg-total span { font-family: var(--mono); font-size: 0.8125rem; letter-spacing: 0;  color: var(--sage); font-weight: 600}
 .book-pkg-head a { color: var(--green); font-size: 0.9rem; text-underline-offset: 3px; }
 #book-pkg-lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 0.93rem; }
 #book-pkg-lines li { display: flex; justify-content: space-between; gap: 12px; }
@@ -625,7 +620,7 @@
 #book-form { display: grid; gap: 14px; }
 .field { display: grid; gap: 6px; min-width: 0; }
 .field label { font-size: 0.9rem; font-weight: 700; }
-.field input, .field select { width: 100%; min-height: 48px; padding: 10px 12px; background: var(--ink); color: var(--bone); border: 1px solid var(--hair-strong); border-radius: 2px; font: inherit; }
+.field input, .field select { width: 100%; min-height: 48px; padding: 10px 12px; background: var(--ink); color: var(--bone); border: 1px solid var(--hair-strong); border-radius: 14px; font: inherit; }
 .field select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--sage) 50%), linear-gradient(135deg, var(--sage) 50%, transparent 50%); background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 34px; }
 .field input:focus, .field select:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 3px var(--green-bg); }
 .field input[aria-invalid="true"] { border-color: var(--error-line); }
@@ -646,6 +641,60 @@
   .book-in { padding: 24px 20px; }
   .field-row { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* ————— Soft studio dark (matches case studies page) ————— */
+:root { --card: #1A2621; --mint: #9BEFC6; --pill-bg: #1C2A24; --pill-ink: #CFE9DC; --field-line: #34503F; }
+body { background: radial-gradient(1200px 500px at 80% -10%, rgba(44, 195, 123, 0.18), transparent 60%) no-repeat, var(--ink); }
+html .eyebrow.eyebrow {
+  display: inline-flex; width: fit-content; align-items: center; gap: 0;
+  font-family: var(--body); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0; text-transform: none;
+  color: #7FE3B1; background: rgba(44, 195, 123, 0.12); border: 1px solid rgba(44, 195, 123, 0.3);
+  padding: 6px 14px; border-radius: 999px; line-height: 1.4;
+}
+.eyebrow::before { display: none !important; }
+:focus-visible { border-radius: 6px; }
+.skip-link { border-radius: 14px; }
+.btn { border-radius: 14px; }
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .hero-inner h1 em {
+    background: linear-gradient(90deg, #2CC37B, #9BEFC6);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+}
+
+.hero-inner h1 em { width: fit-content; }
+.counters { border-top: 0; gap: 16px; }
+.counter, .counter:first-child { background: #16211C; border: 1px solid #243A2F; border-radius: 18px; padding: 18px 24px; }
+.track { padding-inline: clamp(12px, 3vw, 32px); }
+.step-stage { display: grid; gap: 14px; }
+@media (min-width: 900px) and (min-height: 620px) { html.js.motion .step-stage { display: block; } }
+.counter .v { font-weight: 800; letter-spacing: -0.02em; }
+.counter .k { color: var(--sage); }
+@media (max-width: 700px) { .counter, .counter:first-child { border: 1px solid #243A2F; padding: 16px 20px; } }
+.svc-panel { border-radius: 28px; border-color: var(--hair); background: var(--panel); }
+.step, .pillar { border-radius: 20px; border-color: var(--hair-strong); background: var(--card); }
+.values .chip { font-family: var(--body); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--pill-ink); background: var(--pill-bg); border: 1px solid var(--hair-strong); border-radius: 999px; padding: 6px 14px; line-height: 1.4; }
+.book { padding-left: clamp(12px, 3vw, 32px); padding-right: clamp(12px, 3vw, 32px); }
+.book > .wrap { background: radial-gradient(700px 260px at 50% 0%, rgba(44, 195, 123, 0.16), transparent 70%), var(--panel); border: 1px solid var(--hair); border-radius: 28px; padding-top: clamp(40px, 6vw, 72px); padding-bottom: clamp(40px, 6vw, 72px); }
+.foot-col h4 { color: var(--bone); font-weight: 700; }
+.bk-modal { border-radius: 20px; }
+.book-pkg { border-radius: 16px; background: var(--card); }
+.field input, .field select { border-color: var(--field-line); border-radius: 12px; }
+
+/* ————— Homepage case studies: same look as the case studies page ————— */
+.cs-list { gap: 20px; }
+.cs-brand { border-radius: 28px; border: 1px solid var(--hair); background: var(--panel); padding: clamp(24px, 4.5vw, 56px) clamp(20px, 4.5vw, 56px); }
+.cs-sector { font-family: var(--body); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: #CFE9DC; background: var(--pill-bg); border: 1px solid var(--hair-strong); border-radius: 999px; padding: 6px 14px; line-height: 1.4; }
+.cs-services li { font-size: 0.8125rem; font-weight: 600; line-height: 1.4; border-radius: 10px; padding: 6px 12px; }
+.cs-metrics { border-top: 0; padding-top: 0; gap: 14px; }
+.cs-metric { padding: 22px 24px; border-radius: 20px; background: radial-gradient(420px 160px at 0% 0%, rgba(44, 195, 123, 0.16), transparent 70%), var(--card); border: 1px solid rgba(44, 195, 123, 0.28); }
+.cs-metric .mv { font-family: var(--body); font-weight: 800; font-size: clamp(2rem, 3.6vw, 2.8rem); line-height: 1; letter-spacing: -0.03em; color: var(--mint); }
+.cs-metric .mk { font-family: var(--body); font-size: 0.9375rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--bone); margin-top: 10px; }
+.cs-reel { margin-inline: calc(-1 * clamp(20px, 4.5vw, 56px)); }
+.cs-ad { border-radius: 16px; }
+@media (max-width: 900px) { .cs-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .cs-metric { padding: 16px 18px; border-radius: 18px; } }
 </style>
 </head>
 <body>
@@ -692,18 +741,52 @@
       <div class="wrap">
         <div class="counters" role="list" aria-label="Track record">
           <div class="counter" role="listitem">
-            <div class="v">£<span class="count" data-target="9" data-decimals="0">9</span>M<em>+</em></div>
+            <div class="v">£<span class="count" data-target="10" data-decimals="0">10</span>M<em>+</em></div>
             <div class="k">Revenue generated for clients</div>
           </div>
           <div class="counter" role="listitem">
             <div class="v"><span class="count" data-target="100" data-decimals="0">100</span><em>+</em></div>
             <div class="k">Brands partnered with</div>
           </div>
-          <div class="counter" role="listitem">
-            <div class="v">£<span class="count" data-target="4" data-decimals="0">4</span>M<em>+</em></div>
-            <div class="k">Ad spend managed</div>
-          </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene scene-flow scene-cases" id="results" data-label="Case Studies">
+    <div class="pin">
+      <div class="wrap">
+        <header class="scene-head reveal">
+          <p class="eyebrow">Case Studies</p>
+          <h2>Real results from real ecommerce brands</h2>
+        </header>
+        <div class="cs-list">
+        <article class="cs-brand reveal" data-brand="brylamar">
+          <div class="cs-top">
+            <img class="cs-logo tall" src="case-studies/media/logos/brylamar.png" alt="Brylamar" width="396" height="264" loading="lazy">
+            <span class="cs-sector">Fashion &amp; Accessories</span>
+          </div>
+          <ul class="cs-services" aria-label="Services"><li>Paid Social</li><li>Meta Ads Management</li><li>Creative Strategy</li><li>Creative Production</li><li>Profitability Analysis</li></ul>
+          <div class="cs-metrics"><div class="cs-metric" data-label="Revenue"><div class="mv">+383%</div><div class="mk">Revenue, year on year</div></div><div class="cs-metric" data-label="Profit after ad spend"><div class="mv">+423%</div><div class="mk">Profit after ad spend</div></div><div class="cs-metric" data-label="New customers"><div class="mv">+246%</div><div class="mk">New customers</div></div><div class="cs-metric"><div class="mv">525</div><div class="mk">New customers in 90 days</div></div></div>
+          <div class="cs-reel" role="region" aria-label="Brylamar ads">
+            <ul class="cs-track"><li class="cs-ad is-video"><video src="case-studies/media/brylamar/c1.mp4" poster="case-studies/media/brylamar/c1-poster.webp" muted playsinline loop preload="none"></video></li><li class="cs-ad"><img src="case-studies/media/brylamar/c4.webp" alt="" decoding="async"></li><li class="cs-ad is-video"><video src="case-studies/media/brylamar/c2.mp4" poster="case-studies/media/brylamar/c2-poster.webp" muted playsinline loop preload="none"></video></li><li class="cs-ad is-video"><video src="case-studies/media/brylamar/c3.mp4" poster="case-studies/media/brylamar/c3-poster.webp" muted playsinline loop preload="none"></video></li><li class="cs-ad is-video"><video src="case-studies/media/brylamar/c5.mp4" poster="case-studies/media/brylamar/c5-poster.webp" muted playsinline loop preload="none"></video></li><li class="cs-ad is-video"><video src="case-studies/media/brylamar/c6.mp4" poster="case-studies/media/brylamar/c6-poster.webp" muted playsinline loop preload="none"></video></li></ul>
+          </div>
+          <a class="cs-more" href="case-studies/#brylamar">Read the Brylamar case study <span aria-hidden="true">&rarr;</span></a>
+        </article>
+        <article class="cs-brand reveal" data-brand="mowe-beauty">
+          <div class="cs-top">
+            <img class="cs-logo wide" src="case-studies/media/logos/mowe-beauty.png" alt="Mowe Beauty" width="2705" height="881" loading="lazy">
+            <span class="cs-sector">Beauty</span>
+          </div>
+          <ul class="cs-services" aria-label="Services"><li>Paid Social</li><li>Meta Ads Management</li><li>Creative Strategy</li><li>Creative Production</li><li>Profitability Analysis</li><li>Content Creation</li></ul>
+          <div class="cs-metrics"><div class="cs-metric" data-label="Revenue"><div class="mv">+417%</div><div class="mk">Revenue in five months</div></div><div class="cs-metric" data-label="Gross profit"><div class="mv">+421%</div><div class="mk">Gross profit</div></div><div class="cs-metric" data-label="Sales from new customers"><div class="mv">+384%</div><div class="mk">Sales from new customers</div></div><div class="cs-metric" data-label="Conversion rate"><div class="mv">+98%</div><div class="mk">Conversion rate</div></div></div>
+          <div class="cs-reel" role="region" aria-label="Mowe Beauty ads">
+            <ul class="cs-track"><li class="cs-ad"><img src="case-studies/media/mowe-beauty/c1.webp" alt="" decoding="async"></li><li class="cs-ad is-video"><video src="case-studies/media/mowe-beauty/c4.mp4" poster="case-studies/media/mowe-beauty/c4-poster.webp" muted playsinline loop preload="none"></video></li><li class="cs-ad"><img src="case-studies/media/mowe-beauty/c2.webp" alt="" decoding="async"></li><li class="cs-ad is-video"><video src="case-studies/media/mowe-beauty/c5.mp4" poster="case-studies/media/mowe-beauty/c5-poster.webp" muted playsinline loop preload="none"></video></li><li class="cs-ad"><img src="case-studies/media/mowe-beauty/c3.webp" alt="" decoding="async"></li><li class="cs-ad is-video"><video src="case-studies/media/mowe-beauty/c6.mp4" poster="case-studies/media/mowe-beauty/c6-poster.webp" muted playsinline loop preload="none"></video></li></ul>
+          </div>
+          <a class="cs-more" href="case-studies/#mowe-beauty">Read the Mowe Beauty case study <span aria-hidden="true">&rarr;</span></a>
+        </article>
+        </div>
+        <div class="cs-cta reveal"><a class="btn btn-ghost" href="case-studies/">See all case studies</a></div>
       </div>
     </div>
   </section>
@@ -817,43 +900,6 @@
   </section>
 
   <!-- Scene 4: Case studies (horizontal journey) -->
-  <section class="scene scene-flow scene-cases" id="results" data-label="Case Studies">
-    <div class="pin">
-      <div class="wrap">
-        <header class="scene-head reveal">
-          <p class="eyebrow">Case Studies</p>
-          <h2>Real results from real ecommerce brands</h2>
-        </header>
-        <div class="cs-list">
-        <article class="cs-brand reveal" data-brand="brylamar">
-          <div class="cs-top">
-            <img class="cs-logo tall" src="case-studies/media/logos/brylamar.png" alt="Brylamar" width="396" height="264" loading="lazy">
-            <span class="cs-sector">Fashion &amp; Accessories</span>
-          </div>
-          <ul class="cs-services" aria-label="Services"><li>Paid Social</li><li>Meta Ads Management</li><li>Creative Strategy</li><li>Creative Production</li><li>Profitability Analysis</li></ul>
-          <div class="cs-metrics"><div class="cs-metric" data-label="Revenue"><div class="mv">+383%</div><div class="mk">Revenue, year on year</div></div><div class="cs-metric" data-label="Profit after ad spend"><div class="mv">+423%</div><div class="mk">Profit after ad spend</div></div><div class="cs-metric" data-label="New customers"><div class="mv">+246%</div><div class="mk">New customers</div></div><div class="cs-metric"><div class="mv">525</div><div class="mk">New customers in 90 days</div></div></div>
-          <div class="cs-reel" role="region" aria-label="Brylamar ads">
-            <ul class="cs-track"><li class="cs-ad is-video"><video src="case-studies/media/brylamar/c1.mp4" poster="case-studies/media/brylamar/c1-poster.webp" muted playsinline loop preload="none"></video></li><li class="cs-ad"><img src="case-studies/media/brylamar/c4.webp" alt="" decoding="async"></li><li class="cs-ad is-video"><video src="case-studies/media/brylamar/c2.mp4" poster="case-studies/media/brylamar/c2-poster.webp" muted playsinline loop preload="none"></video></li><li class="cs-ad is-video"><video src="case-studies/media/brylamar/c3.mp4" poster="case-studies/media/brylamar/c3-poster.webp" muted playsinline loop preload="none"></video></li><li class="cs-ad is-video"><video src="case-studies/media/brylamar/c5.mp4" poster="case-studies/media/brylamar/c5-poster.webp" muted playsinline loop preload="none"></video></li><li class="cs-ad is-video"><video src="case-studies/media/brylamar/c6.mp4" poster="case-studies/media/brylamar/c6-poster.webp" muted playsinline loop preload="none"></video></li></ul>
-          </div>
-          <a class="cs-more" href="case-studies/#brylamar">Read the Brylamar case study <span aria-hidden="true">&rarr;</span></a>
-        </article>
-        <article class="cs-brand reveal" data-brand="mowe-beauty">
-          <div class="cs-top">
-            <img class="cs-logo wide" src="case-studies/media/logos/mowe-beauty.png" alt="Mowe Beauty" width="2705" height="881" loading="lazy">
-            <span class="cs-sector">Beauty</span>
-          </div>
-          <ul class="cs-services" aria-label="Services"><li>Paid Social</li><li>Meta Ads Management</li><li>Creative Strategy</li><li>Creative Production</li><li>Profitability Analysis</li><li>Content Creation</li></ul>
-          <div class="cs-metrics"><div class="cs-metric" data-label="Revenue"><div class="mv">+417%</div><div class="mk">Revenue in five months</div></div><div class="cs-metric" data-label="Gross profit"><div class="mv">+421%</div><div class="mk">Gross profit</div></div><div class="cs-metric" data-label="Sales from new customers"><div class="mv">+384%</div><div class="mk">Sales from new customers</div></div><div class="cs-metric" data-label="Conversion rate"><div class="mv">+98%</div><div class="mk">Conversion rate</div></div></div>
-          <div class="cs-reel" role="region" aria-label="Mowe Beauty ads">
-            <ul class="cs-track"><li class="cs-ad"><img src="case-studies/media/mowe-beauty/c1.webp" alt="" decoding="async"></li><li class="cs-ad is-video"><video src="case-studies/media/mowe-beauty/c4.mp4" poster="case-studies/media/mowe-beauty/c4-poster.webp" muted playsinline loop preload="none"></video></li><li class="cs-ad"><img src="case-studies/media/mowe-beauty/c2.webp" alt="" decoding="async"></li><li class="cs-ad is-video"><video src="case-studies/media/mowe-beauty/c5.mp4" poster="case-studies/media/mowe-beauty/c5-poster.webp" muted playsinline loop preload="none"></video></li><li class="cs-ad"><img src="case-studies/media/mowe-beauty/c3.webp" alt="" decoding="async"></li><li class="cs-ad is-video"><video src="case-studies/media/mowe-beauty/c6.mp4" poster="case-studies/media/mowe-beauty/c6-poster.webp" muted playsinline loop preload="none"></video></li></ul>
-          </div>
-          <a class="cs-more" href="case-studies/#mowe-beauty">Read the Mowe Beauty case study <span aria-hidden="true">&rarr;</span></a>
-        </article>
-        </div>
-        <div class="cs-cta reveal"><a class="btn btn-ghost" href="case-studies/">See all case studies</a></div>
-      </div>
-    </div>
-  </section>
 
   <!-- Scene 5: About -->
   <section class="scene scene-flow scene-about" id="about" data-label="About Uscale">

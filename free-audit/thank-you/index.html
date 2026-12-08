@@ -5,21 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Thank you | Uscale</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0A100D">
+<meta name="theme-color" content="#0F1714">
 <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
-<link rel="preconnect" href="https://api.fontshare.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --ink: #0A100D; --panel: #0E1613; --bone: #EDEAE0; --sage: #94A49B; --green: #2CC37B;
+    --ink: #0F1714; --panel: #141E1A; --bone: #EEF2EF; --sage: #A9B8B0; --green: #2CC37B;
     --red: #F07A6B;
-    --hair: rgba(237, 234, 224, 0.11); --hair-strong: rgba(237, 234, 224, 0.22);
-    --display: "Cabinet Grotesk", "Satoshi", system-ui, sans-serif;
-    --body: "Satoshi", system-ui, -apple-system, sans-serif;
-    --mono: "Spline Sans Mono", ui-monospace, "SF Mono", monospace;
+    --hair: #22332B; --hair-strong: #26392F;
+    --display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    --body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    --mono: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
     --max: 1160px;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -32,13 +30,13 @@
   }
   ::selection { background: var(--green); color: var(--ink); }
   a { color: inherit; }
-  :focus-visible { outline: 2px solid var(--green); outline-offset: 3px; border-radius: 2px; }
+  :focus-visible { outline: 2px solid var(--green); outline-offset: 3px; border-radius: 14px; }
   .skip-link { position: absolute; left: -9999px; top: 0; background: var(--green); color: var(--ink); padding: 10px 18px; font-weight: 700; z-index: 200; text-decoration: none; }
   .skip-link:focus { left: 12px; top: 12px; }
   .wrap { max-width: var(--max); margin: 0 auto; padding: 0 clamp(20px, 4.5vw, 56px); }
   .eyebrow {
-    font-family: var(--mono); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.24em;
-    text-transform: uppercase; color: var(--sage); display: flex; align-items: center; gap: 14px;
+    font-family: var(--mono); font-size: 0.8125rem; font-weight: 500; letter-spacing: 0;
+     color: var(--sage); display: flex; align-items: center; gap: 14px;
   }
   .eyebrow::before { content: ""; width: 26px; height: 1px; background: var(--green); flex: none; }
   h1, h2, h3 { font-family: var(--display); text-wrap: balance; }
@@ -50,7 +48,7 @@
     padding: 15px 26px; border: 1px solid var(--green); cursor: pointer; min-height: 48px;
     transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, opacity 180ms ease;
   }
-  .btn-solid { background: var(--green); color: #07130C; }
+  .btn-solid { background: var(--green); color: #06120C; }
   .btn-solid:hover { background: #3FD68C; }
   .btn-solid[disabled] { opacity: 0.6; cursor: progress; }
   .btn-ghost { background: transparent; color: var(--bone); border-color: var(--hair-strong); }
@@ -58,7 +56,7 @@
 
   .nav {
     position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    background: rgba(10, 16, 13, 0.82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    background: rgba(15, 23, 20, 0.82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--hair);
   }
   .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 72px; }
@@ -93,6 +91,28 @@
   .foot-row .logo img { height: 24px; }
   .foot-row a { text-decoration: none; }
   .foot-row a:hover { color: var(--bone); }
+
+/* ————— Soft studio dark (matches case studies page) ————— */
+:root { --card: #1A2621; --mint: #9BEFC6; --pill-bg: #1C2A24; --pill-ink: #CFE9DC; --field-line: #34503F; }
+body { background: radial-gradient(1200px 500px at 80% -10%, rgba(44, 195, 123, 0.18), transparent 60%) no-repeat, var(--ink); }
+html .eyebrow.eyebrow {
+  display: inline-flex; width: fit-content; align-items: center; gap: 0;
+  font-family: var(--body); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0; text-transform: none;
+  color: #7FE3B1; background: rgba(44, 195, 123, 0.12); border: 1px solid rgba(44, 195, 123, 0.3);
+  padding: 6px 14px; border-radius: 999px; line-height: 1.4;
+}
+.eyebrow::before { display: none !important; }
+:focus-visible { border-radius: 6px; }
+.skip-link { border-radius: 14px; }
+.btn { border-radius: 14px; }
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  h1 em {
+    background: linear-gradient(90deg, #2CC37B, #9BEFC6);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+}
 </style>
 </head>
 <body>
