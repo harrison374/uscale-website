@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case Studies — Uscale</title>
+<meta name="description" content="Two ecommerce brands, told month by month. Real store growth, not ad dashboard screenshots.">
+<meta property="og:title" content="Case Studies — Uscale">
+<meta property="og:description" content="Two ecommerce brands, told month by month. Real store growth, not ad dashboard screenshots.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0F1714">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0F1714;
+    --panel: #141E1A;
+    --card: #1A2621;
+    --bone: #EEF2EF;
+    --sage: #A9B8B0;
+    --green: #2CC37B;
+    --mint: #9BEFC6;
+    --hair: #22332B;
+    --hair-strong: #26392F;
+    --font: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    --max: 1160px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; color-scheme: dark; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+
+  body {
+    overflow-x: clip;
+    background: radial-gradient(1200px 500px at 80% -10%, rgba(44, 195, 123, 0.18), transparent 60%) no-repeat, var(--ink);
+    color: var(--bone);
+    font-family: var(--font);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection { background: var(--green); color: var(--ink); }
+
+  a { color: inherit; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  :focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  [hidden] { display: none !important; }
+
+  .skip-link {
+    position: absolute; left: -9999px; top: 0;
+    background: var(--green); color: #06120C;
+    padding: 10px 18px; font-weight: 700; z-index: 200; text-decoration: none;
+    border-radius: 14px;
+  }
+  .skip-link:focus { left: 12px; top: 12px; }
+
+  .wrap {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 clamp(20px, 4.5vw, 56px);
+  }
+
+  /* Eyebrow: green pill */
+  .eyebrow {
+    display: inline-block;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #7FE3B1;
+    background: rgba(44, 195, 123, 0.12);
+    border: 1px solid rgba(44, 195, 123, 0.3);
+    padding: 6px 14px;
+    border-radius: 999px;
+    line-height: 1.4;
+  }
+
+  h1, h2, h3 { font-family: var(--font); text-wrap: balance; }
+
+  h2 {
+    font-size: clamp(1.9rem, 4vw, 3rem);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    margin: 20px 0 0;
+  }
+  h3 {
+    font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+  }
+
+  .lede { color: var(--sage); max-width: 56ch; }
+
+  /* ————— Buttons ————— */
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: var(--font);
+    font-weight: 700;
+    font-size: 1rem;
+    text-decoration: none;
+    padding: 15px 26px;
+    border: 1px solid var(--green);
+    border-radius: 14px;
+    cursor: pointer;
+    transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+    min-height: 48px;
+  }
+  .btn-solid { background: var(--green); color: #06120C; }
+  .btn-solid:hover { background: #3FD68C; }
+  .btn-ghost { background: transparent; color: var(--bone); border-color: var(--hair-strong); }
+  .btn-ghost:hover { border-color: var(--green); color: var(--green); }
+
+  /* ————— Nav ————— */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(15, 23, 20, 0.82);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--hair);
+  }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 72px;
+  }
+  .logo { display: inline-flex; align-items: center; text-decoration: none; }
+  .logo img { display: block; width: auto; }
+  .nav .logo img { height: 30px; }
+  .nav-links { display: flex; gap: 30px; align-items: center; }
+  .nav-links a:not(.btn) {
+    text-decoration: none;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--sage);
+    transition: color 160ms ease;
+  }
+  .nav-links a:not(.btn):hover, .nav-links a[aria-current] { color: var(--bone); }
+  .nav .btn { padding: 10px 18px; min-height: 42px; font-size: 0.9375rem; }
+  @media (max-width: 760px) {
+    .nav-links a:not(.btn) { display: none; }
+  }
+  @media (max-width: 480px) {
+    .nav .logo img { height: 26px; }
+    .nav .btn { padding: 9px 12px; min-height: 38px; font-size: 0.8125rem; }
+  }
+
+  /* ————— Sections ————— */
+  section { padding: clamp(56px, 8vw, 104px) 0; scroll-margin-top: 72px; }
+
+  /* Hero */
+  .hero { padding-top: calc(72px + clamp(56px, 9vw, 112px)); padding-bottom: clamp(40px, 6vw, 72px); }
+  .hero h1 {
+    font-size: clamp(2.5rem, 6.4vw, 4.5rem);
+    font-weight: 800;
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    margin-top: 22px;
+    max-width: 14ch;
+  }
+  .hero h1 span {
+    color: var(--green);
+  }
+  @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    .hero h1 span {
+      background: linear-gradient(90deg, #2CC37B, #9BEFC6);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+    }
+  }
+  .hero .lede { margin-top: 24px; font-size: clamp(1.05rem, 1.6vw, 1.2rem); max-width: 40em; line-height: 1.55; }
+  .hero-stats {
+    display: flex; flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 36px;
+  }
+  .stat {
+    background: #16211C;
+    border: 1px solid #243A2F;
+    border-radius: 18px;
+    padding: 16px 24px;
+  }
+  .stat b {
+    display: block;
+    font-weight: 800;
+    font-size: clamp(1.9rem, 4vw, 2.5rem); line-height: 1.1;
+    color: var(--green);
+    font-variant-numeric: tabular-nums;
+  }
+  .stat span { display: block; margin-top: 4px; color: var(--sage); font-size: 0.875rem; }
+  .hero .btn { margin-top: 36px; }
+
+  /* Brand panels: the section's wrap becomes the rounded panel */
+  section.brand { padding: 0 clamp(12px, 3vw, 32px) clamp(20px, 3vw, 32px); }
+  section.brand > .wrap {
+    background: var(--panel);
+    border: 1px solid var(--hair);
+    border-radius: 28px;
+    padding: clamp(24px, 4.5vw, 56px) clamp(20px, 4.5vw, 56px);
+  }
+
+  /* Brand header */
+  .brand-head {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 24px 40px;
+    padding-bottom: 32px; border-bottom: 1px solid var(--hair);
+  }
+  .brand-logo { display: block; height: 64px; width: auto; max-width: 100%; filter: invert(1); mix-blend-mode: screen; }
+  .brand-logo.tall { height: 96px; margin: -16px 0; }
+  .brand-logo.wide { height: 44px; }
+  .brand-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
+  .tag {
+    font-size: 0.8125rem; font-weight: 600;
+    color: #CFE9DC;
+    background: #1C2A24;
+    border: 1px solid var(--hair-strong);
+    border-radius: 999px;
+    padding: 6px 14px;
+    line-height: 1.4;
+  }
+  .since { color: #7FE3B1; background: rgba(44, 195, 123, 0.12); border-color: rgba(44, 195, 123, 0.3); }
+  .out-links { display: flex; gap: 10px; }
+  .out-links a {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.875rem; font-weight: 700; text-decoration: none;
+    padding: 8px 16px 8px 12px; border: 1px solid var(--hair-strong);
+    border-radius: 14px;
+    transition: border-color 160ms ease, color 160ms ease;
+  }
+  .out-links a:hover { border-color: var(--green); color: var(--green); }
+  .out-links svg { width: 18px; height: 18px; flex: none; color: var(--green); }
+  .services { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }
+  .services li {
+    font-size: 0.8125rem; font-weight: 600; line-height: 1.4;
+    padding: 6px 12px; border-radius: 10px;
+    color: var(--bone); background: transparent; border: 1px solid var(--hair-strong);
+  }
+
+  /* Highlights */
+  .highlights { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: clamp(28px, 4vw, 40px); }
+  .hl {
+    padding: 22px 24px; border-radius: 20px;
+    background: radial-gradient(420px 160px at 0% 0%, rgba(44, 195, 123, 0.16), transparent 70%), var(--card);
+    border: 1px solid rgba(44, 195, 123, 0.28);
+  }
+  .hl b { display: block; font-weight: 800; font-size: clamp(2.1rem, 3.8vw, 3rem); line-height: 1; letter-spacing: -0.03em; color: var(--mint, #9BEFC6); font-variant-numeric: tabular-nums; }
+  .hl span { display: block; margin-top: 10px; font-weight: 600; color: var(--bone); }
+  @media (max-width: 1080px) and (min-width: 761px) {
+    .highlights, .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 760px) {
+    .highlights { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .hl { display: flex; align-items: baseline; gap: 14px; padding: 16px 18px; }
+    .hl b { font-size: 2.1rem; }
+    .hl span { margin-top: 0; }
+  }
+
+  .facts { display: grid; gap: 16px; }
+  .facts dt { font-size: 0.8125rem; font-weight: 700; color: #7FE3B1; }
+  .facts dd { margin-top: 2px; color: var(--sage); }
+
+  .brand-story {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(32px, 5vw, 56px) clamp(32px, 6vw, 80px);
+    margin-top: clamp(36px, 5vw, 56px);
+  }
+  .brand-story h3 { margin-bottom: 18px; }
+  .brand-story p { color: var(--sage); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; list-style: none; }
+  .chips li {
+    font-size: 0.8125rem; font-weight: 600;
+    padding: 6px 14px; border: 1px solid var(--hair-strong); border-radius: 999px;
+    background: #1C2A24; color: #CFE9DC;
+  }
+  .did { list-style: none; display: grid; gap: 14px; }
+  .did li { position: relative; padding-left: 22px; color: var(--sage); }
+  .did li::before {
+    content: ""; position: absolute; left: 0; top: 0.72em;
+    width: 10px; height: 2px; border-radius: 2px; background: var(--green);
+  }
+  @media (max-width: 820px) {
+    .brand-story { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  /* Results */
+  .results { margin-top: clamp(44px, 6vw, 72px); }
+  .cards {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .card {
+    padding: 22px 24px 24px;
+    border: 1px solid var(--hair-strong);
+    border-radius: 20px;
+    background: var(--card);
+  }
+  .card dt { font-size: 0.8125rem; font-weight: 600; color: var(--sage); }
+  .card dd {
+    margin-top: 6px;
+    font-weight: 800;
+    font-size: clamp(1.9rem, 3.4vw, 2.5rem); line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: #fff;
+    font-variant-numeric: tabular-nums;
+  }
+  .caption { margin-top: 14px; font-size: 0.8125rem; color: var(--sage); }
+  @media (max-width: 760px) {
+    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .card { padding: 16px 16px 18px; border-radius: 18px; }
+  }
+
+  .growth { margin-top: 24px; padding: 20px 24px; border: 1px solid var(--hair-strong); border-radius: 20px; background: var(--card); }
+  .growth h4 { font-weight: 600; font-size: 0.8125rem; color: var(--sage); }
+  .growth svg { display: block; width: 100%; height: auto; margin-top: 16px; overflow: visible; }
+  .growth .axis { font-family: var(--font); font-size: 11px; fill: var(--sage); }
+  .growth .grid { stroke: var(--hair-strong); stroke-width: 1; }
+  .growth .line { fill: none; stroke: var(--green); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+  .growth .dot { fill: var(--card); stroke: var(--green); stroke-width: 2; }
+  @media (max-width: 760px) { .growth { padding: 16px; } }
+
+  /* Creatives */
+  .block { margin-top: clamp(48px, 7vw, 80px); }
+  .block > .lede { margin-top: 10px; }
+  /* Ads carousel: drifts right to left, pauses on hover */
+  .reel-block { margin-top: clamp(40px, 6vw, 64px); }
+  .reel {
+    overflow: hidden; padding: 8px 0;
+    margin-inline: calc(-1 * clamp(20px, 4.5vw, 56px));
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  }
+  .reel-track { list-style: none; display: flex; width: max-content; animation: reel 50s linear infinite; }
+  .reel .creative { flex: 0 0 auto; height: clamp(300px, 34vw, 440px); margin-right: 16px; }
+  @keyframes reel { to { transform: translate3d(-50%, 0, 0); } }
+  .creative { position: relative; aspect-ratio: 4 / 5; background: var(--card); border: 1px solid var(--hair-strong); border-radius: 16px; overflow: hidden; }
+  .creative.is-video { aspect-ratio: 9 / 16; }
+  .creative img, .creative video { display: block; width: 100%; height: 100%; object-fit: cover; }
+  @media (prefers-reduced-motion: reduce) {
+    .reel { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+    .reel-track { animation: none; }
+  }
+
+  /* Testimonial + reviews */
+  .testimonial video { display: block; width: 100%; max-width: 420px; margin-top: 24px; background: var(--card); border-radius: 16px; }
+  .zoom { display: block; border: 1px solid var(--hair-strong); border-radius: 20px; overflow: hidden; background: #fff; cursor: zoom-in; }
+  .zoom img { display: block; width: 100%; height: auto; }
+  .brand-review { max-width: 860px; }
+  .brand-review .zoom { margin-top: 0; }
+  .reviews { list-style: none; display: grid; gap: 16px; margin-top: 36px; max-width: 960px; }
+  .more-grid { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 36px; }
+  .more-grid img, .more-grid video { display: block; width: 100%; height: auto; border: 1px solid var(--hair-strong); border-radius: 16px; }
+  @media (max-width: 760px) { .more-grid { grid-template-columns: minmax(0, 1fr); } }
+
+  .lb { margin: auto; padding: 0; border: 1px solid var(--hair-strong); border-radius: 20px; background: var(--panel); max-width: min(1400px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow: auto; }
+  .lb::backdrop { background: rgba(4, 8, 6, 0.82); }
+  .lb img { display: block; max-width: 100%; height: auto; background: #fff; }
+  .lb-x {
+    position: sticky; top: 8px; float: right; margin: 8px;
+    width: 44px; height: 44px; display: grid; place-items: center;
+    background: var(--ink); border: 1px solid var(--hair-strong); border-radius: 14px; color: var(--bone);
+    font-size: 1.4rem; line-height: 1; cursor: pointer;
+  }
+
+  /* How we work */
+  .how-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 44px; }
+  .how-card { padding: 28px 24px; border: 1px solid var(--hair-strong); border-radius: 20px; background: var(--card); }
+  .how-card h3 { font-size: 1.25rem; margin-bottom: 18px; }
+  .flow { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 6px; align-items: center; }
+  .flow li { font-size: 0.8125rem; font-weight: 600; padding: 6px 14px; border: 1px solid var(--hair-strong); border-radius: 999px; background: #1C2A24; color: #CFE9DC; }
+  .flow .arr { color: var(--green); border: 0; background: none; padding: 0 2px; }
+  .steps { list-style: none; counter-reset: s; display: grid; gap: 12px; }
+  .steps li { counter-increment: s; display: grid; grid-template-columns: 30px 1fr; color: var(--sage); }
+  .steps li::before { content: counter(s, decimal-leading-zero); font-size: 0.8125rem; font-weight: 700; color: var(--green); padding-top: 3px; }
+  .ticks { list-style: none; display: grid; gap: 12px; }
+  .ticks li { position: relative; padding-left: 22px; color: var(--sage); }
+  .ticks li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 10px; height: 2px; border-radius: 2px; background: var(--green); }
+  @media (max-width: 900px) { .how-grid { grid-template-columns: minmax(0, 1fr); } }
+
+  /* Closing CTA: a rounded panel with a soft green glow */
+  .book { padding-left: clamp(12px, 3vw, 32px); padding-right: clamp(12px, 3vw, 32px); }
+  .book > .wrap {
+    background: radial-gradient(700px 260px at 50% 0%, rgba(44, 195, 123, 0.16), transparent 70%), var(--panel);
+    border: 1px solid var(--hair);
+    border-radius: 28px;
+    padding-top: clamp(40px, 6vw, 72px); padding-bottom: clamp(40px, 6vw, 72px);
+  }
+  .book .lede { margin-top: 24px; }
+  .book .btn { margin-top: 36px; }
+
+  /* ————— Footer ————— */
+  footer { border-top: 1px solid var(--hair); padding: 56px 0 40px; }
+  .foot-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1.2fr;
+    gap: 40px;
+  }
+  .foot-grid .logo img { height: 24px; }
+  .foot-col h4 {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--bone);
+    margin-bottom: 16px;
+  }
+  .foot-col ul { list-style: none; }
+  .foot-col li { padding: 4px 0; color: var(--sage); font-size: 0.95rem; }
+  .foot-col p { color: var(--sage); font-size: 0.95rem; max-width: 30ch; }
+  .foot-col .btn { margin-top: 18px; }
+  .foot-mail { display: inline-block; margin-top: 18px; color: var(--sage); text-decoration: none; font-size: 0.95rem; }
+  .foot-mail:hover { color: var(--bone); }
+  .foot-bottom {
+    margin-top: 48px; padding-top: 24px;
+    border-top: 1px solid var(--hair);
+    font-size: 0.8125rem;
+    color: var(--sage);
+  }
+  @media (max-width: 820px) {
+    .foot-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ————— Reveal (only when JS is on) ————— */
+  html.js .reveal { opacity: 0; transform: translateY(24px); transition: opacity 600ms ease, transform 700ms cubic-bezier(0.19, 1, 0.22, 1); }
+  html.js .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html.js .reveal { opacity: 1; transform: none; transition: none; }
+    .btn, .play span { transition: none; }
+  }
+
+  /* ════════ Depth pass ════════ */
+  :root {
+    --lift: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 24px 48px -28px rgba(0, 0, 0, 0.75);
+    --lift-hi: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 28px 56px -26px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(44, 195, 123, 0.18);
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  section.brand > .wrap {
+    background:
+      radial-gradient(600px 280px at 100% 0%, rgba(44, 195, 123, 0.07), transparent 70%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.025), transparent 320px),
+      var(--panel);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 40px 80px -48px rgba(0, 0, 0, 0.9);
+  }
+  .card, .growth, .how-block, .review, .stat {
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 70%);
+    box-shadow: var(--lift);
+  }
+  .card, .stat, .review, .p-step, .c-item, .creative, .tag, .chips li, .out-links a, .btn {
+    transition: transform 380ms var(--ease), box-shadow 380ms var(--ease), border-color 240ms ease, background-color 240ms ease, color 240ms ease;
+  }
+  section > .wrap > .eyebrow + h2 { margin-top: 18px; }
+  #reviews .lede { margin-top: 16px; }
+
+  /* Hero: glow that follows the cursor, numbers that tilt */
+  .hero { position: relative; isolation: isolate; }
+  .hero::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: radial-gradient(520px 360px at var(--hx, 70%) var(--hy, 30%), rgba(44, 195, 123, 0.10), transparent 70%);
+  }
+  html.fx .hero .stat { transform: perspective(700px) rotateX(var(--ty, 0deg)) rotateY(var(--tx, 0deg)); }
+  html.fx .hero .stat:hover { border-color: rgba(44, 195, 123, 0.45); box-shadow: var(--lift-hi); }
+  html.fx .brand-logo { transition: transform 600ms var(--ease); transform: translate3d(var(--px, 0px), var(--py, 0px), 0); }
+
+  /* Spotlight: soft green light and a lit edge under the cursor */
+  .spot { position: relative; isolation: isolate; }
+  html.fx .spot::before, html.fx .spot::after {
+    content: ""; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none;
+    opacity: 0; transition: opacity 320ms ease;
+  }
+  html.fx .spot::before {
+    z-index: -1;
+    background: radial-gradient(var(--spot, 380px) circle at var(--mx, 50%) var(--my, 50%), rgba(44, 195, 123, var(--spot-a, 0.10)), transparent 65%);
+  }
+  html.fx .spot::after {
+    padding: 1px;
+    background: radial-gradient(calc(var(--spot, 380px) * 0.6) circle at var(--mx, 50%) var(--my, 50%), rgba(155, 239, 198, 0.55), transparent 70%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+  }
+  html.fx .spot:hover::before, html.fx .spot:hover::after { opacity: 1; }
+  html.fx section.brand > .wrap, html.fx .book > .wrap, html.fx .how-block { --spot: 820px; --spot-a: 0.06; }
+
+  /* Hover lift and highlight */
+  html.fx .card:hover, html.fx .review:hover, html.fx .p-step:hover, html.fx .c-item:hover {
+    transform: translateY(-4px); border-color: rgba(44, 195, 123, 0.4); box-shadow: var(--lift-hi);
+  }
+  html.fx .card:hover dd { color: var(--mint); }
+  html.fx .p-step:hover .p-name { color: var(--mint); }
+  html.fx .creative:hover { transform: translateY(-5px); border-color: rgba(44, 195, 123, 0.5); box-shadow: 0 24px 44px -22px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(44, 195, 123, 0.25); }
+  html.fx .tag:hover, html.fx .chips li:hover { border-color: rgba(44, 195, 123, 0.55); color: #fff; }
+  html.fx .btn-solid:hover { transform: translateY(-2px); box-shadow: 0 14px 34px -12px rgba(44, 195, 123, 0.65); }
+  html.fx .btn-ghost:hover, html.fx .out-links a:hover { transform: translateY(-2px); }
+
+  /* Growth chart: area, crosshair, tooltip */
+  .chart { position: relative; touch-action: pan-y; }
+  .chart svg { cursor: crosshair; }
+  .growth .xhair { stroke: rgba(155, 239, 198, 0.5); stroke-width: 1; stroke-dasharray: 3 4; opacity: 0; transition: opacity 160ms ease; }
+  .growth .hot { fill: var(--green); stroke: var(--card); stroke-width: 3; opacity: 0; transition: opacity 160ms ease; }
+  .growth .halo { fill: rgba(44, 195, 123, 0.22); opacity: 0; transition: opacity 160ms ease; }
+  .chart.on .xhair, .chart.on .hot, .chart.on .halo { opacity: 1; }
+  .chart-tip {
+    position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none;
+    padding: 9px 13px; border-radius: 12px; white-space: nowrap;
+    background: rgba(11, 18, 15, 0.95); border: 1px solid rgba(44, 195, 123, 0.4);
+    box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.8);
+    font-size: 0.8125rem; line-height: 1.35;
+    opacity: 0; transform: translate(-50%, calc(-100% - 16px)); transition: opacity 160ms ease;
+  }
+  .chart-tip b { display: block; font-weight: 700; color: var(--bone); }
+  .chart-tip span { color: #7FE3B1; font-weight: 600; }
+  .chart.on .chart-tip { opacity: 1; }
+
+  /* ————— Review cards ————— */
+  .reviews {
+    list-style: none; display: grid; gap: 16px; margin-top: 40px; max-width: none;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .reviews > li { grid-column: span 2; display: flex; }
+  .reviews > li:nth-child(-n+2) { grid-column: span 3; }
+  .review {
+    flex: 1; display: flex; flex-direction: column; gap: 14px; margin: 0;
+    padding: 26px 26px 22px; border: 1px solid var(--hair-strong); border-radius: 20px;
+    background-color: var(--card);
+  }
+  .rv-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 0.8125rem; color: var(--sage); }
+  .stars svg { display: block; width: 92px; height: auto; fill: var(--green); }
+  .rv-score { font-weight: 700; color: var(--bone); }
+  .rv-date { padding-left: 12px; border-left: 1px solid var(--hair-strong); }
+  .review:not(.review-feature) .rv-date { flex-basis: 100%; padding-left: 0; border-left: 0; }
+  .rv-title { font-size: 1.0625rem; line-height: 1.35; letter-spacing: -0.01em; font-weight: 700; }
+  .rv-quote { flex: 1; margin: 0; color: #DCE6E0; font-size: 1.0625rem; line-height: 1.6; padding-left: 20px; border-left: 2px solid rgba(44, 195, 123, 0.45); }
+  .rv-quote p + p { margin-top: 14px; }
+  .rv-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 4px; }
+  .rv-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 0.75rem; font-weight: 600; color: #7FE3B1;
+    background: rgba(44, 195, 123, 0.1); border: 1px solid rgba(44, 195, 123, 0.28);
+    padding: 4px 11px 4px 8px; border-radius: 999px;
+  }
+  .rv-tag svg { width: 14px; height: 14px; }
+  .rv-who { font-weight: 700; font-size: 0.9375rem; }
+  .brand-review { max-width: none; }
+  .review-feature {
+    padding: clamp(26px, 4vw, 48px); border-radius: 24px;
+    background:
+      radial-gradient(500px 220px at 0% 0%, rgba(44, 195, 123, 0.12), transparent 70%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 70%), var(--card);
+  }
+  .review-feature .rv-quote { font-size: clamp(1.08rem, 1.7vw, 1.3rem); line-height: 1.6; color: var(--bone); font-weight: 500; max-width: 62ch; padding-left: 24px; }
+  .review-feature .rv-top::before {
+    content: "\201C"; display: block; width: 100%; font-size: 4.5rem; line-height: 0.6; font-weight: 800; margin-bottom: 6px; color: var(--green);
+  }
+  @media (max-width: 900px) {
+    .reviews { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .reviews > li, .reviews > li:nth-child(-n+2) { grid-column: span 1; }
+    .reviews > li:last-child { grid-column: 1 / -1; }
+  }
+  @media (max-width: 640px) {
+    .reviews { grid-template-columns: minmax(0, 1fr); }
+    .reviews > li:last-child { grid-column: auto; }
+    .review { padding: 22px 20px 18px; }
+    .rv-quote { padding-left: 16px; }
+    .review-feature .rv-quote { padding-left: 16px; }
+  }
+
+  /* ————— How we work ————— */
+  .how-stack { display: grid; gap: 18px; margin-top: 44px; }
+  .how-block {
+    padding: clamp(22px, 4vw, 44px); border: 1px solid var(--hair); border-radius: 28px;
+    background-color: var(--panel);
+  }
+  .how-block > h3 { font-size: clamp(1.35rem, 2.4vw, 1.75rem); margin-bottom: clamp(22px, 3vw, 32px); }
+
+  /* Creative process: connected blocks */
+  .process { list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 22px; }
+  .p-step {
+    position: relative; display: grid; gap: 10px; align-content: start;
+    padding: 18px 16px 20px; border: 1px solid var(--hair-strong); border-radius: 18px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), transparent), var(--card);
+    box-shadow: var(--lift);
+  }
+  .p-step:not(:last-child)::after {
+    content: ""; position: absolute; right: -19px; top: 50%; width: 16px; height: 10px; margin-top: -5px; z-index: 2;
+    background: var(--green);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10'%3E%3Cpath d='M0 5h13M9 1l4 4-4 4' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10'%3E%3Cpath d='M0 5h13M9 1l4 4-4 4' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  .p-num { font-size: 0.8125rem; font-weight: 700; color: var(--green); font-variant-numeric: tabular-nums; }
+  .p-name { font-size: 1.0625rem; font-weight: 800; letter-spacing: -0.01em; transition: color 240ms ease; }
+  @media (max-width: 1000px) {
+    .process { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .p-step:nth-child(3n)::after { display: none; }
+  }
+  @media (max-width: 560px) {
+    .process { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+    .p-step::after { display: none !important; }
+    .p-step { padding: 16px 14px; }
+  }
+
+  /* First 90 days: timeline */
+  .timeline { list-style: none; position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; padding-top: 4px; }
+  .timeline::before, .timeline::after {
+    content: ""; position: absolute; left: calc(10% - 7px); right: calc(10% - 7px); top: 57px; height: 2px; border-radius: 2px;
+  }
+  .timeline::before { background: var(--hair-strong); }
+  .timeline::after {
+    background: linear-gradient(90deg, #2CC37B, #9BEFC6);
+    box-shadow: 0 0 14px rgba(44, 195, 123, 0.5);
+    transform-origin: left; transform: scaleX(1);
+  }
+  html.js .how-block.reveal:not(.in) .timeline::after { transform: scaleX(0); }
+  html.js .how-block.reveal.in .timeline::after { transition: transform 1400ms var(--ease) 250ms; }
+  .tl-step { position: relative; z-index: 1; display: grid; align-content: start; justify-items: center; text-align: center; gap: 14px; }
+  .tl-phase {
+    font-size: 0.8125rem; font-weight: 700; color: #7FE3B1;
+    background: #16271F; border: 1px solid rgba(44, 195, 123, 0.32);
+    padding: 5px 14px; border-radius: 999px; line-height: 1.4;
+  }
+  .tl-dot {
+    width: 20px; height: 20px; border-radius: 50%;
+    background: var(--panel); border: 2px solid var(--green);
+    box-shadow: 0 0 0 5px var(--panel), 0 0 18px rgba(44, 195, 123, 0.55);
+    transition: transform 320ms var(--ease), background-color 240ms ease;
+  }
+  .tl-title { font-weight: 700; font-size: 1rem; line-height: 1.35; max-width: 18ch; color: var(--bone); transition: color 240ms ease; }
+  html.fx .tl-step:hover .tl-dot { transform: scale(1.3); background: var(--green); }
+  html.fx .tl-step:hover .tl-title { color: var(--mint); }
+  @media (max-width: 820px) {
+    .timeline { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+    .timeline::before, .timeline::after { left: 9px; right: auto; top: 18px; bottom: var(--tl-end, 40px); width: 2px; height: auto; }
+    .timeline::after { background: linear-gradient(180deg, #2CC37B, #9BEFC6); transform-origin: top; transform: scaleY(1); }
+    html.js .how-block.reveal:not(.in) .timeline::after { transform: scaleY(0); }
+    .tl-step { grid-template-columns: 20px minmax(0, 1fr); justify-items: start; text-align: left; gap: 6px 18px; }
+    .tl-dot { grid-column: 1; grid-row: 1; align-self: center; width: 18px; height: 18px; }
+    .tl-phase { grid-column: 2; grid-row: 1; }
+    .tl-title { grid-column: 2; grid-row: 2; max-width: none; }
+  }
+
+  /* Updates: joined with plus signs, like the portfolio */
+  .comms { list-style: none; display: flex; align-items: stretch; gap: 14px; }
+  .c-item {
+    flex: 1; display: flex; align-items: center; gap: 14px;
+    padding: 20px 22px; border: 1px solid var(--hair-strong); border-radius: 18px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), transparent), var(--card);
+    box-shadow: var(--lift); font-weight: 700; line-height: 1.35;
+  }
+  .c-ico {
+    flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 14px;
+    color: var(--green); background: rgba(44, 195, 123, 0.12); border: 1px solid rgba(44, 195, 123, 0.28);
+  }
+  .c-ico svg { width: 22px; height: 22px; }
+  .c-plus { flex: none; align-self: center; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: var(--green); color: #06120C; font-weight: 800; font-size: 1.25rem; line-height: 1; box-shadow: 0 0 20px rgba(44, 195, 123, 0.4); }
+  @media (max-width: 900px) {
+    .comms { flex-direction: column; gap: 10px; }
+    .c-plus { width: 30px; height: 30px; font-size: 1.1rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card, .stat, .review, .p-step, .c-item, .creative, .tag, .chips li, .out-links a, .btn, .tl-dot, .tl-title, .p-name { transition: none !important; }
+    html.js .how-block.reveal:not(.in) .timeline::after { transform: none; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="stars5" viewBox="0 0 120 22"><path id="star1" d="M11 1.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L11 16.4l-5.9 3.1 1.2-6.5L1.5 8.4l6.6-.9z"/><use href="#star1" x="24.5"/><use href="#star1" x="49"/><use href="#star1" x="73.5"/><use href="#star1" x="98"/></symbol></defs></svg>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap nav-inner">
+    <a class="logo" href="../"><img src="../assets/uscale-logo.svg" alt="Uscale" width="118" height="32"></a>
+    <div class="nav-links">
+      <a href="../">Home</a>
+      <a href="./" aria-current="page">Case Studies</a>
+      <a class="btn btn-solid" href="../packages/#book" data-book>Book a Discovery Call</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+
+<!-- ————— Hero ————— -->
+<section id="hero" class="hero">
+  <div class="wrap reveal">
+    <p class="eyebrow">Case Studies</p>
+    <h1>Real store growth, <span>month by month.</span></h1>
+    <p class="lede">How we used Meta ads and creative to grow two ecommerce brands. Shopify numbers, not ad dashboard screenshots.</p>
+    <div class="hero-stats">
+      <div class="stat"><b data-count>100+</b><span>brands partnered with</span></div>
+      <div class="stat"><b data-count>$10M+</b><span>revenue generated for clients</span></div>
+    </div>
+    <a class="btn btn-solid" href="../packages/#book" data-book>Book a Discovery Call</a>
+  </div>
+</section>
+
+<!-- ————— Brylamar ————— -->
+<section id="brylamar" class="brand" data-brand="brylamar">
+  <div class="wrap">
+    <header class="brand-head">
+      <img class="brand-logo tall" src="media/logos/brylamar.png" alt="Brylamar" width="396" height="264">
+      <div class="brand-meta reveal">
+        <span class="tag">Fashion &amp; Accessories</span>
+        <span class="tag since">Client since September 2025</span>
+        <span class="out-links">
+          <a href="https://brylamar.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Website</a>
+          <a href="https://www.instagram.com/brylamar" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>Instagram</a>
+        </span>
+      </div>
+      <ul class="services reveal" aria-label="Services we provided"><li>Paid Social</li><li>Meta Ads Management</li><li>Creative Strategy</li><li>Creative Production</li><li>Profitability Analysis</li></ul>
+    </header>
+
+    <div class="highlights reveal" aria-label="Highlights"><div class="hl spot" data-label="Revenue"><b data-count>+383%</b><span>revenue, year on year</span></div><div class="hl spot" data-label="Profit after ad spend"><b data-count>+423%</b><span>profit after ad spend</span></div><div class="hl spot" data-label="New customers"><b data-count>+246%</b><span>more new customers</span></div><div class="hl spot"><b data-count>525</b><span>new customers won in the last 90 days</span></div></div>
+
+    <div class="brand-story">
+      <div class="reveal">
+        <h3>Who they are</h3>
+        <dl class="facts">
+          <div><dt>The brand</dt><dd>A premium women's accessories brand, sitting alongside names like Brandon Blackwood and Hanifa.</dd></div>
+          <div><dt>What they sell</dt><dd>Bags and accessories, released in limited drops.</dd></div>
+          <div><dt>Who they sell to</dt><dd>Women aged 30 to 50 buying at the premium end.</dd></div>
+        </dl>
+      </div>
+      <div class="reveal">
+        <h3>Where they started</h3>
+        <p>When they came to us in September 2025, every sale depended on drop day. Ads had to build hype and a waiting list before each launch, then turn that list into sales the moment the product went live, and there was no account structure built around that rhythm. The goal was a strong return on every drop while keeping the cost of each new customer under control.</p>
+      </div>
+      <div class="reveal">
+        <h3>How we did it</h3>
+        <ul class="did">
+          <li>Rebuilt the account around the drop calendar: sign-up ads before each drop to grow the waiting list, then sales ads the moment it goes live.</li>
+          <li>Planned and edited every ad in house, testing testimonial, headline and feature callout formats on each drop.</li>
+          <li>Found what sells: founder-led videos became the strongest ads in the account.</li>
+          <li>Ran a profitability analysis so scaling decisions are judged on profit per new customer, not return on ad spend alone.</li>
+        </ul>
+      </div>
+      <div class="reveal">
+        <h3>What we achieved</h3>
+        <p>Year on year, revenue grew 383% and profit after ad spend 423%, with 246% more new customers and a 25% higher order value, while ad spend scaled 334%. In the last 90 days the brand won 525 new customers, each for less than its target cost.</p>
+      </div>
+    </div>
+
+    <div class="results reveal">
+      <dl class="cards">
+        <div class="card"><dt>Revenue</dt><dd data-count>—</dd></div>
+        <div class="card"><dt>Profit after ad spend</dt><dd data-count>—</dd></div>
+        <div class="card"><dt>Orders</dt><dd data-count>—</dd></div>
+        <div class="card"><dt>New customers</dt><dd data-count>—</dd></div>
+        <div class="card"><dt>Order value</dt><dd data-count>—</dd></div>
+        <div class="card"><dt>Returning customers</dt><dd data-count>—</dd></div>
+        <div class="card"><dt>Ad spend scaled</dt><dd data-count>—</dd></div>
+      </dl>
+      <p class="caption">Brylamar: Sep to Nov 2025 vs Sep to Nov 2026. Source: Shopify and Meta. Profit uses estimated product, shipping and payment costs.</p>
+      <figure class="growth" data-rolling="3" hidden>
+        <h4>Revenue, rolling 3 months, indexed (Sep to Nov 2025 = 100)</h4>
+        <div class="chart"></div>
+      </figure>
+    </div>
+
+    <div class="block reel-block reveal">
+      <div class="reel" data-src="media/brylamar/" role="region" aria-label="Brylamar ads">
+        <ul class="reel-track"><li class="creative is-video"><video src="media/brylamar/c1.mp4" poster="media/brylamar/c1-poster.webp" muted playsinline loop preload="none"></video></li><li class="creative"><img src="media/brylamar/c4.webp" alt="" decoding="async"></li><li class="creative is-video"><video src="media/brylamar/c2.mp4" poster="media/brylamar/c2-poster.webp" muted playsinline loop preload="none"></video></li><li class="creative is-video"><video src="media/brylamar/c3.mp4" poster="media/brylamar/c3-poster.webp" muted playsinline loop preload="none"></video></li><li class="creative is-video"><video src="media/brylamar/c5.mp4" poster="media/brylamar/c5-poster.webp" muted playsinline loop preload="none"></video></li><li class="creative is-video"><video src="media/brylamar/c6.mp4" poster="media/brylamar/c6-poster.webp" muted playsinline loop preload="none"></video></li></ul>
+      </div>
+    </div>
+
+    <div class="testimonial block" data-video="" hidden>
+      <h3>In their words</h3>
+    </div>
+
+    <div class="brand-review block reveal">
+      <figure class="review review-feature spot">
+        <div class="rv-top">
+          <span class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 120 22" aria-hidden="true"><use href="#stars5"/></svg></span>
+          <span class="rv-score">5.0</span>
+          <span class="rv-date">Dec 2, 2025</span>
+        </div>
+        <blockquote class="rv-quote">
+          <p>Uscale has been a great addition to my team. We started working together in September, and I’ve already seen real results. They helped me scale from a smaller ad budget at a pace that made sense for my brand and support both strategy and creatives.</p>
+          <p>They communicate well, give honest feedback, and are always open to my preferences. A true team player. I’m grateful for the partnership and can see us working together long-term.</p>
+        </blockquote>
+        <figcaption class="rv-foot">
+          <span class="rv-who">Founder, Brylamar</span>
+          <span class="rv-tag"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Verified Upwork review</span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ————— Mowe Beauty ————— -->
+<section id="mowe-beauty" class="brand" data-brand="mowe-beauty">
+  <div class="wrap">
+    <header class="brand-head">
+      <img class="brand-logo wide" src="media/logos/mowe-beauty.png" alt="Mowe Beauty" width="2705" height="881">
+      <div class="brand-meta reveal">
+        <span class="tag">Beauty</span>
+        <span class="tag since">Client since July 2026</span>
+        <span class="out-links">
+          <a href="https://mowebeauty.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Website</a>
+          <a href="https://www.instagram.com/mowebeauty/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>Instagram</a>
+        </span>
+      </div>
+      <ul class="services reveal" aria-label="Services we provided"><li>Paid Social</li><li>Meta Ads Management</li><li>Creative Strategy</li><li>Creative Production</li><li>Profitability Analysis</li><li>Content Creation</li></ul>
+    </header>
+
+    <div class="highlights reveal" aria-label="Highlights"><div class="hl spot" data-label="Revenue"><b data-count>+417%</b><span>revenue in five months</span></div><div class="hl spot" data-label="Gross profit"><b data-count>+421%</b><span>gross profit</span></div><div class="hl spot" data-label="Sales from new customers"><b data-count>+384%</b><span>sales from new customers</span></div><div class="hl spot" data-label="Conversion rate"><b data-count>+98%</b><span>higher conversion rate</span></div></div>
+
+    <div class="brand-story">
+      <div class="reveal">
+        <h3>Who they are</h3>
+        <dl class="facts">
+          <div><dt>The brand</dt><dd>A clean beauty brand making skin-first makeup built for movement.</dd></div>
+          <div><dt>What they sell</dt><dd>Makeup that supports your skin while you move, led by their hero product, The Core Set.</dd></div>
+          <div><dt>Who they sell to</dt><dd>Women aged 25 to 35 who already buy clean beauty brands like Ilia and Kosas.</dd></div>
+        </dl>
+      </div>
+      <div class="reveal">
+        <h3>Where they started</h3>
+        <p>When the founder came to us in July 2026, the brand had a strong hero product and some content that had worked, but no repeatable way to win customers on Meta. The goal for the first three months was efficient customer acquisition and scale without burning budget.</p>
+      </div>
+      <div class="reveal">
+        <h3>How we did it</h3>
+        <ul class="did">
+          <li>Mapped every angle to how aware the customer is, leading cold audiences with one belief flip: makeup that supports your skin while you move.</li>
+          <li>Positioned Mowe against the moment, not the competition: your everyday clean makeup was not built for the gym or the studio.</li>
+          <li>Found a breakout winner in the office makeup creative and scaled it carefully, raising budget in small steps so performance held.</li>
+          <li>Split the account into a scaling campaign for proven winners and a testing campaign for new ideas, with creator content feeding both.</li>
+        </ul>
+      </div>
+      <div class="reveal">
+        <h3>What we achieved</h3>
+        <p>From June to November 2026, revenue grew 417% and gross profit 421%, sales from new customers rose 384% and orders 326%. Store visits more than doubled and the conversion rate nearly doubled, while ad spend scaled 504%.</p>
+      </div>
+    </div>
+
+    <div class="results reveal">
+      <dl class="cards">
+        <div class="card"><dt>Revenue</dt><dd data-count>—</dd></div>
+        <div class="card"><dt>Gross profit</dt><dd data-count>—</dd></div>
+        <div class="card"><dt>Sales from new customers</dt><dd data-count>—</dd></div>
+        <div class="card"><dt>Orders</dt><dd data-count>—</dd></div>
+        <div class="card"><dt>Store visits</dt><dd data-count>—</dd></div>
+        <div class="card"><dt>Order value</dt><dd data-count>—</dd></div>
+        <div class="card"><dt>Conversion rate</dt><dd data-count>—</dd></div>
+        <div class="card"><dt>Ad spend scaled</dt><dd data-count>—</dd></div>
+      </dl>
+      <p class="caption">Mowe Beauty: Jun 2026 vs Nov 2026. Source: Shopify and Meta. Profit uses the brand's own cost figures.</p>
+      <figure class="growth" hidden>
+        <h4>Monthly revenue, indexed (June 2026 = 100)</h4>
+        <div class="chart"></div>
+      </figure>
+    </div>
+
+    <div class="block reel-block reveal">
+      <div class="reel" data-src="media/mowe-beauty/" role="region" aria-label="Mowe Beauty ads">
+        <ul class="reel-track"><li class="creative"><img src="media/mowe-beauty/c1.webp" alt="" decoding="async"></li><li class="creative is-video"><video src="media/mowe-beauty/c4.mp4" poster="media/mowe-beauty/c4-poster.webp" muted playsinline loop preload="none"></video></li><li class="creative"><img src="media/mowe-beauty/c2.webp" alt="" decoding="async"></li><li class="creative is-video"><video src="media/mowe-beauty/c5.mp4" poster="media/mowe-beauty/c5-poster.webp" muted playsinline loop preload="none"></video></li><li class="creative"><img src="media/mowe-beauty/c3.webp" alt="" decoding="async"></li><li class="creative is-video"><video src="media/mowe-beauty/c6.mp4" poster="media/mowe-beauty/c6-poster.webp" muted playsinline loop preload="none"></video></li></ul>
+      </div>
+    </div>
+
+    <div class="testimonial block" data-video="" hidden>
+      <h3>In their words</h3>
+    </div>
+  </div>
+</section>
+
+<!-- ————— More results (hidden while media/more/more.json is empty) ————— -->
+<section id="more-results" hidden>
+  <div class="wrap">
+    <h2>More results</h2>
+    <p class="lede">A snapshot from other brands we work with.</p>
+    <ul class="more-grid"></ul>
+  </div>
+</section>
+
+<!-- ————— Reviews wall ————— -->
+<section id="reviews">
+  <div class="wrap">
+    <p class="eyebrow reveal">Client reviews</p>
+    <h2 class="reveal">What clients say</h2>
+    <p class="lede reveal">Verified 5-star reviews from clients we have run paid ads for.</p>
+    <ul class="reviews">
+      <li class="reveal"><article class="review spot">
+        <div class="rv-top"><span class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 120 22" aria-hidden="true"><use href="#stars5"/></svg></span><span class="rv-score">5.0</span><span class="rv-date">Jul 14, 2025 - Aug 20, 2025</span></div>
+        <h3 class="rv-title">Ads management, creative strategy and production</h3>
+        <blockquote class="rv-quote"><p>Uscale are experts when it comes to Meta ads. I cannot recommend them enough to anyone who needs help getting their ads account performing well.</p></blockquote>
+        <div class="rv-foot"><span class="rv-tag"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Verified Upwork review</span></div>
+      </article></li>
+      <li class="reveal"><article class="review spot">
+        <div class="rv-top"><span class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 120 22" aria-hidden="true"><use href="#stars5"/></svg></span><span class="rv-score">5.0</span><span class="rv-date">Jun 30, 2025 - Aug 20, 2025</span></div>
+        <h3 class="rv-title">Experienced Media Buyer for Paid Social (Facebook &amp; TikTok Ads) | App Install Campaigns 🚀</h3>
+        <blockquote class="rv-quote"><p>Working with Uscale was a great experience. I highly recommend them</p></blockquote>
+        <div class="rv-foot"><span class="rv-tag"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Verified Upwork review</span></div>
+      </article></li>
+      <li class="reveal"><article class="review spot">
+        <div class="rv-top"><span class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 120 22" aria-hidden="true"><use href="#stars5"/></svg></span><span class="rv-score">5.0</span><span class="rv-date">Apr 1, 2024 - Jul 30, 2024</span></div>
+        <h3 class="rv-title">Social Media Ad Manager : TikTok + Instagram</h3>
+        <blockquote class="rv-quote"><p>Uscale did a great job managing our ad account and helping us with ads on TikTok and IG.</p></blockquote>
+        <div class="rv-foot"><span class="rv-tag"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Verified Upwork review</span></div>
+      </article></li>
+      <li class="reveal"><article class="review spot">
+        <div class="rv-top"><span class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 120 22" aria-hidden="true"><use href="#stars5"/></svg></span><span class="rv-score">5.0</span><span class="rv-date">Apr 4, 2025 - Aug 12, 2025</span></div>
+        <h3 class="rv-title">Digital Marketing Specialist for Campaign Management - 2 w project</h3>
+        <blockquote class="rv-quote"><p>Great communication! Easy to work with.</p></blockquote>
+        <div class="rv-foot"><span class="rv-tag"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Verified Upwork review</span></div>
+      </article></li>
+      <li class="reveal"><article class="review spot">
+        <div class="rv-top"><span class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 120 22" aria-hidden="true"><use href="#stars5"/></svg></span><span class="rv-score">5.0</span><span class="rv-date">Jun 6, 2024 - Jul 18, 2024</span></div>
+        <h3 class="rv-title">Monthly social ad</h3>
+        <blockquote class="rv-quote"><p>Great agency - very hard working, knowledgable and extremely easy to work with.</p></blockquote>
+        <div class="rv-foot"><span class="rv-tag"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Verified Upwork review</span></div>
+      </article></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ————— How we work ————— -->
+<section id="how-we-work">
+  <div class="wrap">
+    <p class="eyebrow reveal">Our process</p>
+    <h2 class="reveal">How we work</h2>
+    <div class="how-stack">
+      <div class="how-block spot reveal">
+        <h3>Our creative process</h3>
+        <ol class="process">
+          <li class="p-step"><span class="p-num">01</span><span class="p-name">Research</span></li>
+          <li class="p-step"><span class="p-num">02</span><span class="p-name">Hypothesis</span></li>
+          <li class="p-step"><span class="p-num">03</span><span class="p-name">Production</span></li>
+          <li class="p-step"><span class="p-num">04</span><span class="p-name">Testing</span></li>
+          <li class="p-step"><span class="p-num">05</span><span class="p-name">Iterate</span></li>
+          <li class="p-step"><span class="p-num">06</span><span class="p-name">Scaling</span></li>
+        </ol>
+      </div>
+      <div class="how-block spot reveal">
+        <h3>Your first 90 days</h3>
+        <ol class="timeline">
+          <li class="tl-step"><span class="tl-phase">Week 1</span><span class="tl-dot" aria-hidden="true"></span><span class="tl-title">Research and strategy development</span></li>
+          <li class="tl-step"><span class="tl-phase">Week 2</span><span class="tl-dot" aria-hidden="true"></span><span class="tl-title">Campaign build-out and creative production</span></li>
+          <li class="tl-step"><span class="tl-phase">Month 1</span><span class="tl-dot" aria-hidden="true"></span><span class="tl-title">Launch and test</span></li>
+          <li class="tl-step"><span class="tl-phase">Month 2</span><span class="tl-dot" aria-hidden="true"></span><span class="tl-title">Optimise</span></li>
+          <li class="tl-step"><span class="tl-phase">Month 3</span><span class="tl-dot" aria-hidden="true"></span><span class="tl-title">Scale</span></li>
+        </ol>
+      </div>
+      <div class="how-block spot reveal">
+        <h3>How we keep you updated</h3>
+        <ul class="comms">
+          <li class="c-item spot"><span class="c-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16v12H4z M8 3.5v4 M16 3.5v4 M4 10.5h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span>Weekly written and Loom video updates</span></li>
+          <li class="c-plus" aria-hidden="true">+</li>
+          <li class="c-item spot"><span class="c-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19.5V4.5 M5 19.5h15 M9 15.5v-4 M13 15.5v-7 M17 15.5v-9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span>Monthly in-depth reports and insights</span></li>
+          <li class="c-plus" aria-hidden="true">+</li>
+          <li class="c-item spot"><span class="c-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6.1 6.1l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span>Regular catch-up calls</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ————— Closing CTA ————— -->
+<section id="book" class="book">
+  <div class="wrap reveal">
+    <h2>Want to be the next case study?</h2>
+    <p class="lede">Book a discovery call and we will show you where your growth is hiding.</p>
+    <a class="btn btn-solid" href="../packages/#book" data-book>Book a Discovery Call</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <a class="logo" href="../"><img src="../assets/uscale-logo.svg" alt="Uscale" width="96" height="26"></a>
+        <a class="foot-mail" href="mailto:harrison@uscale.co.uk">harrison@uscale.co.uk</a>
+      </div>
+      <div class="foot-col">
+        <h4>Services</h4>
+        <ul>
+          <li>Paid Ads Management</li>
+          <li>Creative Production</li>
+          <li>AI Agents &amp; Automations</li>
+          <li>Websites &amp; Funnels</li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Get Started</h4>
+        <p>Ready to scale your business with performance marketing?</p>
+        <a class="btn btn-ghost" href="../packages/#book" data-book>Book a Discovery Call</a>
+      </div>
+    </div>
+    <div class="foot-bottom">© 2026 Uscale. All rights reserved.</div>
+  </div>
+</footer>
+
+<dialog class="lb" aria-label="Review">
+  <button class="lb-x" type="button" aria-label="Close">×</button>
+  <img alt="">
+</dialog>
+
+<script>
+(function () {
+  var hasIO = 'IntersectionObserver' in window;
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var BRAND_NAMES = { 'brylamar': 'Brylamar', 'mowe-beauty': 'Mowe Beauty' };
+
+  function getJSON(url) {
+    if (!window.fetch) return Promise.reject(new Error('no fetch'));
+    return fetch(url, { cache: 'no-cache' }).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    });
+  }
+  function el(tag, attrs) {
+    var n = document.createElement(tag);
+    for (var k in attrs) if (attrs[k] != null) n.setAttribute(k, attrs[k]);
+    return n;
+  }
+
+  /* ——— Reveal ——— */
+  var reveals = document.querySelectorAll('.reveal');
+  if (hasIO && !reduced) {
+    var rio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    reveals.forEach(function (n) { rio.observe(n); });
+  } else {
+    reveals.forEach(function (n) { n.classList.add('in'); });
+  }
+
+  /* ——— Count-up: markup always holds the final value ——— */
+  var NUM = /^([^\d]*)(\d+(?:\.\d+)?)(.*)$/;
+  function runCount(node) {
+    var m = NUM.exec(node.textContent.trim());
+    if (!m) return;
+    var target = parseFloat(m[2]);
+    var dec = (m[2].split('.')[1] || '').length;
+    var t0 = null, dur = 1200;
+    function step(t) {
+      if (t0 === null) t0 = t;
+      var p = Math.min(1, (t - t0) / dur);
+      var e = 1 - Math.pow(1 - p, 3);
+      node.textContent = m[1] + (target * e).toFixed(dec) + m[3];
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var cio = (hasIO && !reduced) ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { cio.unobserve(e.target); runCount(e.target); }
+    });
+  }, { threshold: 0.6 }) : null;
+  function countUp(node) { if (cio && NUM.test(node.textContent.trim())) cio.observe(node); }
+  document.querySelectorAll('.hero [data-count], .hl [data-count]').forEach(countUp);
+
+  /* ——— Results from data.json (missing: cards keep "—", chart stays hidden) ——— */
+  function monthLabel(ym) {
+    var p = String(ym).split('-');
+    var names = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    return (names[parseInt(p[1], 10) - 1] || ym) + ' ' + (p[0] || '').slice(2);
+  }
+  function drawChart(fig, growth) {
+    var pts = (growth || []).filter(function (g) { return g && typeof g.index === 'number' && isFinite(g.index); });
+    if (pts.length < 2) return;
+    fig.hidden = false;
+    var W = Math.round(Math.max(300, Math.min(900, fig.querySelector('.chart').clientWidth || 640)));
+    var H = W < 500 ? 220 : 280, L = 56, R = 16, T = 12, B = 34;
+    var max = Math.max.apply(null, pts.map(function (p) { return p.index; }).concat([100]));
+    function niceStep(raw) {
+      var pow = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10)), f = raw / pow;
+      return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * pow;
+    }
+    var step = Math.max(10, niceStep(max * 1.08 / 5));
+    var top = Math.ceil(max * 1.08 / step) * step;
+    function x(i) { return L + (W - L - R) * i / (pts.length - 1); }
+    function y(v) { return T + (H - T - B) * (1 - v / top); }
+    var NS = 'http://www.w3.org/2000/svg';
+    function s(tag, attrs, text) {
+      var n = document.createElementNS(NS, tag);
+      for (var k in attrs) n.setAttribute(k, attrs[k]);
+      if (text != null) n.textContent = text;
+      return n;
+    }
+    var svg = s('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Revenue growth, indexed (start = 100)' });
+    for (var v = 0; v <= top; v += step) {
+      svg.appendChild(s('line', { 'class': 'grid', x1: L, x2: W - R, y1: y(v), y2: y(v) }));
+      svg.appendChild(s('text', { 'class': 'axis', x: L - 8, y: y(v) + 4, 'text-anchor': 'end' }, v));
+    }
+    svg.appendChild(s('text', { 'class': 'axis', x: 0, y: 0, 'text-anchor': 'middle',
+      transform: 'translate(12 ' + ((H - B + T) / 2) + ') rotate(-90)' }, 'Index (start = 100)'));
+    var every = Math.ceil(pts.length / 6);
+    pts.forEach(function (p, i) {
+      if (i % every === 0 || i === pts.length - 1) {
+        svg.appendChild(s('text', { 'class': 'axis', x: x(i), y: H - 10, 'text-anchor': 'middle' }, monthLabel(p.month)));
+      }
+    });
+    var gid = 'area-' + Math.random().toString(36).slice(2, 8);
+    var defs = s('defs', {}), grad = s('linearGradient', { id: gid, x1: 0, y1: 0, x2: 0, y2: 1 });
+    grad.appendChild(s('stop', { offset: '0%', 'stop-color': '#2CC37B', 'stop-opacity': 0.28 }));
+    grad.appendChild(s('stop', { offset: '100%', 'stop-color': '#2CC37B', 'stop-opacity': 0 }));
+    defs.appendChild(grad); svg.insertBefore(defs, svg.firstChild);
+    var line = pts.map(function (p, i) { return x(i).toFixed(1) + ',' + y(p.index).toFixed(1); });
+    svg.appendChild(s('polygon', { 'class': 'area', fill: 'url(#' + gid + ')', points: x(0) + ',' + y(0) + ' ' + line.join(' ') + ' ' + x(pts.length - 1) + ',' + y(0) }));
+    svg.appendChild(s('polyline', { 'class': 'line', points: line.join(' ') }));
+    pts.forEach(function (p, i) { svg.appendChild(s('circle', { 'class': 'dot', cx: x(i), cy: y(p.index), r: 3.5 })); });
+    var xh = s('line', { 'class': 'xhair', x1: 0, x2: 0, y1: T, y2: H - B });
+    var halo = s('circle', { 'class': 'halo', r: 13, cx: 0, cy: 0 });
+    var hot = s('circle', { 'class': 'hot', r: 6, cx: 0, cy: 0 });
+    svg.appendChild(xh); svg.appendChild(halo); svg.appendChild(hot);
+    var box = fig.querySelector('.chart');
+    box.appendChild(svg);
+
+    /* Hover / tap / keyboard: month and growth multiple, never money */
+    var rolling = parseInt(fig.getAttribute('data-rolling') || '0', 10);
+    var FULL = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    function ym(m) { var q = String(m).split('-'); return { y: parseInt(q[0], 10), m: parseInt(q[1], 10) - 1 }; }
+    function period(m) {
+      var e = ym(m);
+      if (!rolling) return FULL[e.m] + ' ' + e.y;
+      var sm = e.m - (rolling - 1), sy = e.y;
+      while (sm < 0) { sm += 12; sy -= 1; }
+      return FULL[sm] + (sy !== e.y ? ' ' + sy : '') + ' to ' + FULL[e.m] + ' ' + e.y;
+    }
+    var base = rolling ? 'the first ' + rolling + ' months' : 'the starting month';
+    var tip = el('div', { 'class': 'chart-tip', role: 'status', 'aria-live': 'polite' });
+    box.appendChild(tip);
+    box.setAttribute('tabindex', '0');
+    box.setAttribute('aria-label', 'Growth chart. Use the arrow keys to read each month.');
+    var cur = -1;
+    function show(i) {
+      i = Math.max(0, Math.min(pts.length - 1, i));
+      cur = i;
+      var p = pts[i], cx = x(i), cy = y(p.index);
+      xh.setAttribute('x1', cx); xh.setAttribute('x2', cx);
+      hot.setAttribute('cx', cx); hot.setAttribute('cy', cy);
+      halo.setAttribute('cx', cx); halo.setAttribute('cy', cy);
+      var mult = (p.index / 100).toFixed(1) + 'x';
+      tip.innerHTML = '';
+      var b = el('b'); b.textContent = period(p.month);
+      var sp = el('span'); sp.textContent = i === 0 && p.index === 100 ? 'Starting point' : mult + ' ' + base;
+      tip.appendChild(b); tip.appendChild(sp);
+      var r = svg.getBoundingClientRect(), k = r.width / W;
+      var px = cx * k, py = cy * k, half = tip.offsetWidth / 2;
+      tip.style.left = Math.max(half, Math.min(r.width - half, px)) + 'px';
+      tip.style.top = py + 'px';
+      box.classList.add('on');
+    }
+    function hide() { box.classList.remove('on'); cur = -1; }
+    function fromEvent(e) {
+      var r = svg.getBoundingClientRect();
+      var sx = (e.clientX - r.left) * W / r.width;
+      return Math.round((sx - L) / (W - L - R) * (pts.length - 1));
+    }
+    svg.addEventListener('pointermove', function (e) { show(fromEvent(e)); });
+    svg.addEventListener('pointerdown', function (e) { show(fromEvent(e)); });
+    svg.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hide(); });
+    box.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        show(cur < 0 ? (e.key === 'ArrowRight' ? 0 : pts.length - 1) : cur + (e.key === 'ArrowRight' ? 1 : -1));
+      } else if (e.key === 'Escape') hide();
+    });
+    box.addEventListener('blur', hide);
+  }
+  getJSON('data.json').then(function (data) {
+    document.querySelectorAll('.brand').forEach(function (sec) {
+      var d = data && data[sec.getAttribute('data-brand')];
+      if (!d) return;
+      var list = sec.querySelector('.cards');
+      var cards = (d.cards || []).filter(function (c) { return c && c.label; });
+      if (list && cards.length) {
+        list.innerHTML = '';
+        cards.forEach(function (c) {
+          var card = el('div', { 'class': 'card' });
+          var dt = el('dt'); dt.textContent = String(c.label);
+          var dd = el('dd'); dd.textContent = c.value == null ? 'n/a' : String(c.value);
+          card.appendChild(dt); card.appendChild(dd);
+          list.appendChild(card);
+          countUp(dd);
+        });
+      }
+      sec.querySelectorAll('.hl[data-label]').forEach(function (hl) {
+        var c = cards.filter(function (x) { return x.label === hl.getAttribute('data-label'); })[0];
+        if (c && c.value != null) hl.querySelector('b').textContent = String(c.value);
+      });
+      drawChart(sec.querySelector('.growth'), d.growth);
+    });
+    markSpots();
+  }).catch(function () { /* no data yet: placeholders stay */ });
+
+  /* ——— Ads carousel: alternates image and video, videos play muted while on screen ——— */
+  function alternate(items) {
+    var imgs = items.filter(function (c) { return c.kind !== 'video'; });
+    var vids = items.filter(function (c) { return c.kind === 'video'; });
+    var out = [], first = vids.length >= imgs.length ? vids : imgs, second = first === vids ? imgs : vids;
+    while (first.length || second.length) {
+      if (first.length) out.push(first.shift());
+      if (second.length) out.push(second.shift());
+    }
+    return out;
+  }
+  function reelItem(base, c, brand, i) {
+    var li = el('li', { 'class': c.kind === 'video' ? 'creative is-video' : 'creative' });
+    if (c.kind === 'video') {
+      var v = el('video', { src: base + c.file, poster: c.poster ? base + c.poster : null, preload: 'none', playsinline: '', loop: '' });
+      v.muted = true;
+      li.appendChild(v);
+    } else {
+      li.appendChild(el('img', { src: base + c.file, alt: brand + ' ad ' + (i + 1), decoding: 'async' }));
+    }
+    return li;
+  }
+  var vio = (hasIO && !reduced) ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      var v = e.target;
+      if (e.isIntersecting) { v.muted = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      else v.pause();
+    });
+  }, { threshold: 0.15 }) : null;
+  function buildReel(reel, items, base, brand) {
+    var track = reel.querySelector('.reel-track');
+    if (items) {
+      track.innerHTML = '';
+      alternate(items.slice(0, 8)).forEach(function (c, i) { track.appendChild(reelItem(base, c, brand, i)); });
+    }
+    if (reduced) {
+      track.querySelectorAll('video').forEach(function (v) { v.setAttribute('controls', ''); });
+      return;
+    }
+    Array.prototype.slice.call(track.children).forEach(function (li) {
+      var copy = li.cloneNode(true);
+      copy.setAttribute('aria-hidden', 'true');
+      var img = copy.querySelector('img'); if (img) img.alt = '';
+      track.appendChild(copy);
+    });
+    track.querySelectorAll('video').forEach(function (v) { v.muted = true; if (vio) vio.observe(v); });
+    function pace() { track.style.animationDuration = Math.max(14, (track.scrollWidth / 2) / 60) + 's'; }
+    pace();
+    track.querySelectorAll('img').forEach(function (img) { if (!img.complete) img.addEventListener('load', pace); });
+    window.addEventListener('resize', pace);
+  }
+  document.querySelectorAll('.reel').forEach(function (reel) {
+    var base = reel.getAttribute('data-src');
+    var brand = BRAND_NAMES[reel.closest('.brand').getAttribute('data-brand')] || '';
+    getJSON(base + 'creatives.json').then(function (items) {
+      buildReel(reel, Array.isArray(items) && items.length ? items.filter(function (c) { return c && c.file; }) : null, base, brand);
+    }).catch(function () { buildReel(reel, null, base, brand); });
+  });
+
+  /* ——— Testimonials: shown only once a video is set ——— */
+  document.querySelectorAll('.testimonial').forEach(function (t) {
+    var src = (t.getAttribute('data-video') || '').trim();
+    if (!src) return;
+    t.appendChild(el('video', { src: src, poster: t.getAttribute('data-poster'), controls: '', playsinline: '', preload: 'none' }));
+    t.hidden = false;
+  });
+
+  /* ——— More results: hidden while more.json is empty ——— */
+  getJSON('media/more/more.json').then(function (items) {
+    if (!Array.isArray(items) || !items.length) return;
+    var sec = document.getElementById('more-results');
+    var grid = sec.querySelector('.more-grid');
+    items.forEach(function (it) {
+      if (!it || !it.file) return;
+      var li = el('li');
+      var src = 'media/more/' + it.file;
+      if (it.kind === 'video') {
+        li.appendChild(el('video', { src: src, poster: it.poster ? 'media/more/' + it.poster : null, controls: '', playsinline: '', preload: 'none' }));
+      } else {
+        li.appendChild(el('img', { src: src, alt: it.alt || '', loading: 'lazy', decoding: 'async' }));
+      }
+      grid.appendChild(li);
+    });
+    if (grid.children.length) sec.hidden = false;
+  }).catch(function () {});
+
+  /* ——— Review lightbox on wider screens (phones / no dialog support: the link opens the image) ——— */
+  var lb = document.querySelector('.lb');
+  if (lb && typeof lb.showModal === 'function') {
+    var lbImg = lb.querySelector('img');
+    document.querySelectorAll('a.zoom').forEach(function (a) {
+      a.addEventListener('click', function (ev) {
+        if (window.matchMedia('(max-width: 760px)').matches) return; // phones: open the file for pinch-zoom
+        ev.preventDefault();
+        lbImg.src = a.getAttribute('href');
+        lbImg.alt = a.querySelector('img').alt;
+        lb.showModal();
+      });
+    });
+    lb.querySelector('.lb-x').addEventListener('click', function () { lb.close(); });
+    lb.addEventListener('click', function (ev) { if (ev.target === lb) lb.close(); });
+  }
+
+  /* ——— Mouse effects: fine pointers only, off for reduced motion ——— */
+  function markSpots() {
+    document.querySelectorAll('section.brand > .wrap, .stat, .card, .growth, .book > .wrap').forEach(function (n) { n.classList.add('spot'); });
+  }
+  markSpots();
+  var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (fine && !reduced) {
+    document.documentElement.classList.add('fx');
+    var pending = null, last = null;
+    function frame() {
+      pending = null;
+      var e = last;
+      var t = e.target && e.target.closest ? e.target.closest('.spot') : null;
+      while (t) {
+        var r = t.getBoundingClientRect();
+        t.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        t.style.setProperty('--my', (e.clientY - r.top) + 'px');
+        t = t.parentElement ? t.parentElement.closest('.spot') : null;
+      }
+      var hero = document.querySelector('.hero');
+      if (hero) {
+        var hr = hero.getBoundingClientRect();
+        if (e.clientY < hr.bottom) {
+          var nx = (e.clientX - hr.left) / hr.width - 0.5, ny = (e.clientY - hr.top) / hr.height - 0.5;
+          hero.style.setProperty('--hx', (e.clientX - hr.left) + 'px');
+          hero.style.setProperty('--hy', (e.clientY - hr.top) + 'px');
+          hero.style.setProperty('--tx', (nx * 8).toFixed(2) + 'deg');
+          hero.style.setProperty('--ty', (-ny * 8).toFixed(2) + 'deg');
+        }
+      }
+      var brand = e.target && e.target.closest ? e.target.closest('section.brand') : null;
+      if (brand) {
+        var br = brand.getBoundingClientRect();
+        var bx = (e.clientX - br.left) / br.width - 0.5, by = (e.clientY - br.top) / br.height - 0.5;
+        brand.style.setProperty('--px', (bx * 14).toFixed(1) + 'px');
+        brand.style.setProperty('--py', (by * 10).toFixed(1) + 'px');
+      }
+    }
+    document.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      last = e;
+      if (!pending) pending = requestAnimationFrame(frame);
+    }, { passive: true });
+  }
+})();
+</script>
+</body>
+</html>

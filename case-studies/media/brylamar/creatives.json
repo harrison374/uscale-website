@@ -1,0 +1,8 @@
+[
+  {"file": "c1.mp4", "kind": "video", "poster": "c1-poster.webp"},
+  {"file": "c2.mp4", "kind": "video", "poster": "c2-poster.webp"},
+  {"file": "c3.mp4", "kind": "video", "poster": "c3-poster.webp"},
+  {"file": "c4.webp", "kind": "image", "poster": null},
+  {"file": "c5.mp4", "kind": "video", "poster": "c5-poster.webp"},
+  {"file": "c6.mp4", "kind": "video", "poster": "c6-poster.webp"}
+]

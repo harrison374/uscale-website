@@ -1,0 +1,150 @@
+{
+  "brylamar": {
+    "cards": [
+      {
+        "label": "Revenue",
+        "value": "+383%"
+      },
+      {
+        "label": "Profit after ad spend",
+        "value": "+423%"
+      },
+      {
+        "label": "Orders",
+        "value": "+288%"
+      },
+      {
+        "label": "New customers",
+        "value": "+246%"
+      },
+      {
+        "label": "Order value",
+        "value": "+25%"
+      },
+      {
+        "label": "Returning customers",
+        "value": "+9 pts"
+      },
+      {
+        "label": "Ad spend scaled",
+        "value": "+334%"
+      }
+    ],
+    "growth": [
+      {
+        "month": "2025-11",
+        "index": 100.0
+      },
+      {
+        "month": "2025-12",
+        "index": 90.8
+      },
+      {
+        "month": "2026-01",
+        "index": 253.4
+      },
+      {
+        "month": "2026-02",
+        "index": 195.7
+      },
+      {
+        "month": "2026-03",
+        "index": 329.2
+      },
+      {
+        "month": "2026-04",
+        "index": 277.1
+      },
+      {
+        "month": "2026-05",
+        "index": 288.2
+      },
+      {
+        "month": "2026-06",
+        "index": 328.4
+      },
+      {
+        "month": "2026-07",
+        "index": 331.3
+      },
+      {
+        "month": "2026-08",
+        "index": 398.6
+      },
+      {
+        "month": "2026-09",
+        "index": 357.4
+      },
+      {
+        "month": "2026-10",
+        "index": 383.7
+      },
+      {
+        "month": "2026-11",
+        "index": 482.7
+      }
+    ]
+  },
+  "mowe-beauty": {
+    "cards": [
+      {
+        "label": "Revenue",
+        "value": "+417%"
+      },
+      {
+        "label": "Gross profit",
+        "value": "+421%"
+      },
+      {
+        "label": "Sales from new customers",
+        "value": "+384%"
+      },
+      {
+        "label": "Orders",
+        "value": "+326%"
+      },
+      {
+        "label": "Store visits",
+        "value": "+115%"
+      },
+      {
+        "label": "Order value",
+        "value": "+21%"
+      },
+      {
+        "label": "Conversion rate",
+        "value": "+98%"
+      },
+      {
+        "label": "Ad spend scaled",
+        "value": "+504%"
+      }
+    ],
+    "growth": [
+      {
+        "month": "2026-06",
+        "index": 100.0
+      },
+      {
+        "month": "2026-07",
+        "index": 137.4
+      },
+      {
+        "month": "2026-08",
+        "index": 544.8
+      },
+      {
+        "month": "2026-09",
+        "index": 538.8
+      },
+      {
+        "month": "2026-10",
+        "index": 429.8
+      },
+      {
+        "month": "2026-11",
+        "index": 516.7
+      }
+    ]
+  }
+}
