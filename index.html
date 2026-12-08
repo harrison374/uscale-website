@@ -567,6 +567,38 @@
     html.js .reveal .eyebrow::before { width: 26px; transition: none; }
     .btn, .case-card, .svc-panel { transition: none; }
   }
+
+  /* ————— Case studies (real results) ————— */
+  .cs-list { display: grid; gap: 24px; margin-top: 44px; }
+  .cs-brand { border: 1px solid var(--hair); background: var(--panel); padding: clamp(24px, 3vw, 44px); overflow: hidden; }
+  .cs-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; }
+  .cs-logo { display: block; width: auto; max-width: 100%; filter: invert(1); mix-blend-mode: screen; }
+  .cs-logo.tall { height: 84px; margin: -14px 0; }
+  .cs-logo.wide { height: 38px; }
+  .cs-sector { font-family: var(--mono); font-size: 0.6875rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--sage); }
+  .cs-services { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .cs-services li { font-size: 0.85rem; padding: 6px 12px; border: 1px solid var(--hair-strong); color: var(--bone); }
+  .cs-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--hair); }
+  .cs-metric .mv { font-family: var(--mono); font-weight: 600; font-size: clamp(1.7rem, 3vw, 2.4rem); letter-spacing: -0.02em; line-height: 1.05; color: var(--green); }
+  .cs-metric .mk { font-family: var(--mono); font-size: 0.6875rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sage); margin-top: 8px; }
+  @media (max-width: 760px) { .cs-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .cs-reel {
+    overflow: hidden; margin: 28px calc(-1 * clamp(24px, 3vw, 44px)) 0; padding: 4px 0;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  }
+  .cs-track { list-style: none; display: flex; width: max-content; animation: cs-reel 22s linear infinite; }
+  @keyframes cs-reel { to { transform: translate3d(-50%, 0, 0); } }
+  .cs-ad { flex: 0 0 auto; height: clamp(240px, 26vw, 340px); aspect-ratio: 4 / 5; margin-right: 14px; background: var(--ink); border: 1px solid var(--hair-strong); overflow: hidden; }
+  .cs-ad.is-video { aspect-ratio: 9 / 16; }
+  .cs-ad img, .cs-ad video { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .cs-more { display: inline-flex; gap: 8px; margin-top: 24px; font-weight: 700; color: var(--bone); text-decoration: none; }
+  .cs-more:hover { color: var(--green); }
+  .cs-cta { margin-top: 32px; }
+  @media (prefers-reduced-motion: reduce) {
+    .cs-reel { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+    .cs-track { animation: none; }
+  }
 </style>
 <style id="booking-style">
 /* Booking pop-up */
@@ -625,7 +657,7 @@
     <div class="nav-links">
       <a href="#services">Services</a>
       <a href="#process">Process</a>
-      <a href="#results">Case Studies</a>
+      <a href="case-studies/">Case Studies</a>
       <a class="btn btn-solid" href="packages/#book" data-book>Book a Discovery Call</a>
     </div>
   </div>
@@ -785,94 +817,40 @@
   </section>
 
   <!-- Scene 4: Case studies (horizontal journey) -->
-  <section class="scene scene-cases" id="results" style="--len: 2.6" data-label="Case Studies">
+  <section class="scene scene-flow scene-cases" id="results" data-label="Case Studies">
     <div class="pin">
-      <header class="wrap scene-head reveal">
-        <p class="eyebrow">Case Studies</p>
-        <h2>Real results from real ecommerce brands</h2>
-      </header>
-      <div class="track">
-        <article class="case-card tilt">
-          <div class="sector">Fashion</div>
-          <h3>Everly Apparel</h3>
-          <p class="desc">Scaling from £15k to £70k monthly revenue</p>
-          <div class="metrics">
-            <div class="metric"><div class="mv">367%</div><div class="mk">Revenue Growth</div></div>
-            <div class="metric"><div class="mv">4.2x</div><div class="mk">ROAS</div></div>
+      <div class="wrap">
+        <header class="scene-head reveal">
+          <p class="eyebrow">Case Studies</p>
+          <h2>Real results from real ecommerce brands</h2>
+        </header>
+        <div class="cs-list">
+        <article class="cs-brand reveal" data-brand="brylamar">
+          <div class="cs-top">
+            <img class="cs-logo tall" src="case-studies/media/logos/brylamar.png" alt="Brylamar" width="396" height="264" loading="lazy">
+            <span class="cs-sector">Fashion &amp; Accessories</span>
           </div>
-        </article>
-        <article class="case-card tilt">
-          <div class="sector">Beauty</div>
-          <h3>Radiance Beauty</h3>
-          <p class="desc">Cutting CPA by 43% while maintaining volume</p>
-          <div class="metrics">
-            <div class="metric"><div class="mv">43%</div><div class="mk">CPA Reduction</div></div>
-            <div class="metric"><div class="mv">+62%</div><div class="mk">Conversion Rate</div></div>
+          <ul class="cs-services" aria-label="Services"><li>Paid Social</li><li>Meta Ads Management</li><li>Creative Strategy</li><li>Creative Production</li><li>Profitability Analysis</li></ul>
+          <div class="cs-metrics"><div class="cs-metric" data-label="Revenue"><div class="mv">+383%</div><div class="mk">Revenue, year on year</div></div><div class="cs-metric" data-label="Profit after ad spend"><div class="mv">+423%</div><div class="mk">Profit after ad spend</div></div><div class="cs-metric" data-label="New customers"><div class="mv">+246%</div><div class="mk">New customers</div></div><div class="cs-metric"><div class="mv">525</div><div class="mk">New customers in 90 days</div></div></div>
+          <div class="cs-reel" role="region" aria-label="Brylamar ads">
+            <ul class="cs-track"><li class="cs-ad is-video"><video src="case-studies/media/brylamar/c1.mp4" poster="case-studies/media/brylamar/c1-poster.webp" muted playsinline loop preload="none"></video></li><li class="cs-ad"><img src="case-studies/media/brylamar/c4.webp" alt="" decoding="async"></li><li class="cs-ad is-video"><video src="case-studies/media/brylamar/c2.mp4" poster="case-studies/media/brylamar/c2-poster.webp" muted playsinline loop preload="none"></video></li><li class="cs-ad is-video"><video src="case-studies/media/brylamar/c3.mp4" poster="case-studies/media/brylamar/c3-poster.webp" muted playsinline loop preload="none"></video></li><li class="cs-ad is-video"><video src="case-studies/media/brylamar/c5.mp4" poster="case-studies/media/brylamar/c5-poster.webp" muted playsinline loop preload="none"></video></li><li class="cs-ad is-video"><video src="case-studies/media/brylamar/c6.mp4" poster="case-studies/media/brylamar/c6-poster.webp" muted playsinline loop preload="none"></video></li></ul>
           </div>
+          <a class="cs-more" href="case-studies/#brylamar">Read the Brylamar case study <span aria-hidden="true">&rarr;</span></a>
         </article>
-        <article class="case-card tilt">
-          <div class="sector">Wellness</div>
-          <h3>Pure Wellness Co</h3>
-          <p class="desc">Growing ROAS from 1.8 to 3.2</p>
-          <div class="metrics">
-            <div class="metric"><div class="mv">78%</div><div class="mk">ROAS Increase</div></div>
-            <div class="metric"><div class="mv">+34%</div><div class="mk">AOV</div></div>
+        <article class="cs-brand reveal" data-brand="mowe-beauty">
+          <div class="cs-top">
+            <img class="cs-logo wide" src="case-studies/media/logos/mowe-beauty.png" alt="Mowe Beauty" width="2705" height="881" loading="lazy">
+            <span class="cs-sector">Beauty</span>
           </div>
-        </article>
-        <article class="case-card tilt">
-          <div class="sector">Home &amp; Living</div>
-          <h3>Haven Home</h3>
-          <p class="desc">280% increase in revenue quarter over quarter</p>
-          <div class="metrics">
-            <div class="metric"><div class="mv">280%</div><div class="mk">Revenue Growth</div></div>
-            <div class="metric"><div class="mv">+310%</div><div class="mk">Orders</div></div>
+          <ul class="cs-services" aria-label="Services"><li>Paid Social</li><li>Meta Ads Management</li><li>Creative Strategy</li><li>Creative Production</li><li>Profitability Analysis</li><li>Content Creation</li></ul>
+          <div class="cs-metrics"><div class="cs-metric" data-label="Revenue"><div class="mv">+417%</div><div class="mk">Revenue in five months</div></div><div class="cs-metric" data-label="Gross profit"><div class="mv">+421%</div><div class="mk">Gross profit</div></div><div class="cs-metric" data-label="Sales from new customers"><div class="mv">+384%</div><div class="mk">Sales from new customers</div></div><div class="cs-metric" data-label="Conversion rate"><div class="mv">+98%</div><div class="mk">Conversion rate</div></div></div>
+          <div class="cs-reel" role="region" aria-label="Mowe Beauty ads">
+            <ul class="cs-track"><li class="cs-ad"><img src="case-studies/media/mowe-beauty/c1.webp" alt="" decoding="async"></li><li class="cs-ad is-video"><video src="case-studies/media/mowe-beauty/c4.mp4" poster="case-studies/media/mowe-beauty/c4-poster.webp" muted playsinline loop preload="none"></video></li><li class="cs-ad"><img src="case-studies/media/mowe-beauty/c2.webp" alt="" decoding="async"></li><li class="cs-ad is-video"><video src="case-studies/media/mowe-beauty/c5.mp4" poster="case-studies/media/mowe-beauty/c5-poster.webp" muted playsinline loop preload="none"></video></li><li class="cs-ad"><img src="case-studies/media/mowe-beauty/c3.webp" alt="" decoding="async"></li><li class="cs-ad is-video"><video src="case-studies/media/mowe-beauty/c6.mp4" poster="case-studies/media/mowe-beauty/c6-poster.webp" muted playsinline loop preload="none"></video></li></ul>
           </div>
+          <a class="cs-more" href="case-studies/#mowe-beauty">Read the Mowe Beauty case study <span aria-hidden="true">&rarr;</span></a>
         </article>
-        <article class="case-card tilt">
-          <div class="sector">Jewellery</div>
-          <h3>Aurelia &amp; Co</h3>
-          <p class="desc">Doubling ad spend while holding returns</p>
-          <div class="metrics">
-            <div class="metric"><div class="mv">3.4x</div><div class="mk">ROAS</div></div>
-            <div class="metric"><div class="mv">2x</div><div class="mk">Spend Scaled</div></div>
-          </div>
-        </article>
-        <article class="case-card tilt">
-          <div class="sector">Pet Care</div>
-          <h3>Wilder Pets</h3>
-          <p class="desc">From launch to £40k months in one quarter</p>
-          <div class="metrics">
-            <div class="metric"><div class="mv">£40k</div><div class="mk">Monthly Revenue</div></div>
-            <div class="metric"><div class="mv">2.9x</div><div class="mk">ROAS</div></div>
-          </div>
-        </article>
-        <article class="case-card tilt">
-          <div class="sector">Home &amp; Kitchen</div>
-          <h3>Copper &amp; Oak</h3>
-          <p class="desc">Cutting acquisition costs while raising basket size</p>
-          <div class="metrics">
-            <div class="metric"><div class="mv">-38%</div><div class="mk">CPA</div></div>
-            <div class="metric"><div class="mv">+41%</div><div class="mk">AOV</div></div>
-          </div>
-        </article>
-        <article class="case-card tilt">
-          <div class="sector">Fitness Apparel</div>
-          <h3>Peak Form</h3>
-          <p class="desc">A record Q4 built on creative volume</p>
-          <div class="metrics">
-            <div class="metric"><div class="mv">5.1x</div><div class="mk">Q4 ROAS</div></div>
-            <div class="metric"><div class="mv">+190%</div><div class="mk">Revenue</div></div>
-          </div>
-        </article>
-        <article class="case-card tilt">
-          <div class="sector">Supplements</div>
-          <h3>Vital Blend</h3>
-          <p class="desc">Subscription-first growth on paid social</p>
-          <div class="metrics">
-            <div class="metric"><div class="mv">+64%</div><div class="mk">Subscribers</div></div>
-            <div class="metric"><div class="mv">47%</div><div class="mk">Repeat Order Rate</div></div>
-          </div>
-        </article>
+        </div>
+        <div class="cs-cta reveal"><a class="btn btn-ghost" href="case-studies/">See all case studies</a></div>
       </div>
     </div>
   </section>
@@ -1338,5 +1316,38 @@
 })();
 </script>
 <!--BOOKING:END-->
+<script>
+  // ————— Case studies: live figures from the case studies page + moving ad reels —————
+  (function () {
+    fetch('case-studies/data.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (data) {
+      if (!data) return;
+      document.querySelectorAll('.cs-brand').forEach(function (b) {
+        var cards = (data[b.getAttribute('data-brand')] || {}).cards || [];
+        b.querySelectorAll('.cs-metric[data-label]').forEach(function (m) {
+          var c = cards.filter(function (x) { return x.label === m.getAttribute('data-label'); })[0];
+          if (c && c.value != null) m.querySelector('.mv').textContent = String(c.value);
+        });
+      });
+    }).catch(function () {});
+    var io = (!REDUCED && 'IntersectionObserver' in window) ? new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting) { v.muted = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+        else v.pause();
+      });
+    }, { threshold: 0.15 }) : null;
+    document.querySelectorAll('.cs-track').forEach(function (track) {
+      if (REDUCED) { track.querySelectorAll('video').forEach(function (v) { v.setAttribute('controls', ''); }); return; }
+      Array.prototype.slice.call(track.children).forEach(function (li) {
+        var c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); track.appendChild(c);
+      });
+      track.querySelectorAll('video').forEach(function (v) { v.muted = true; if (io) io.observe(v); });
+      function pace() { track.style.animationDuration = Math.max(14, (track.scrollWidth / 2) / 60) + 's'; }
+      pace();
+      track.querySelectorAll('img').forEach(function (img) { if (!img.complete) img.addEventListener('load', pace); });
+      window.addEventListener('resize', pace);
+    });
+  })();
+</script>
 </body>
 </html>
