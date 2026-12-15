@@ -230,6 +230,25 @@ html .eyebrow.eyebrow {
 .helper, .check { border-radius: 14px; }
 .field { border-color: var(--field-line); }
 .top { border-bottom-color: var(--hair); }
+
+/* ————— Submit to Uscale ————— */
+.send{margin-top:40px}
+.send h3{font-size:1.25rem;margin-bottom:6px}
+.send .lede{color:var(--sage);max-width:62ch;margin-bottom:18px}
+.send-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.send-grid label{display:block;font-weight:700;font-size:13px;margin-bottom:6px}
+.send-grid input{width:100%;background:var(--ink);border:1px solid var(--hair-strong);border-radius:8px;padding:10px 12px;font-size:14px;outline:0}
+.send-grid input:focus{border-color:var(--green)}
+.send-grid input.bad{border-color:var(--red)}
+.missing{background:var(--red-soft);border:1px solid rgba(227,106,82,.45);border-radius:12px;padding:14px 16px;margin-bottom:16px}
+.missing p{font-weight:700;margin-bottom:8px}
+.missing ul{margin:0;padding-left:18px;color:var(--bone)}
+.missing a{color:var(--bone);text-decoration:underline;cursor:pointer}
+.sent{background:var(--green-soft);border:1px solid rgba(44,195,123,.45);border-radius:12px;padding:14px 16px;margin-bottom:16px;font-weight:700}
+.send .btn.primary{padding:12px 22px;font-size:15px}
+.send .btn[disabled]{opacity:.55;cursor:default}
+.hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+@media (max-width:720px){.send-grid{grid-template-columns:1fr}}
 </style>
 
 <div class="wrap">
@@ -273,12 +292,16 @@ html .eyebrow.eyebrow {
       <fieldset>
         <legend>What an order is worth</legend>
         <div class="row">
-          <label for="aovN">First order value<small>A new customer's average first order. The whole basket, after discounts</small></label>
+          <label for="aovN">First order value<small>A new customer's average first order. The whole basket, at full price before any discount</small></label>
           <div class="field"><span class="ad cur">£</span><input id="aovN" type="number" inputmode="decimal" step="any" min="0" placeholder="0.00"></div>
         </div>
         <div class="row">
           <label for="aovR">Repeat order value<small>A returning customer's average order. Leave blank if it's about the same</small></label>
           <div class="field"><span class="ad cur">£</span><input id="aovR" type="number" inputmode="decimal" step="any" min="0" placeholder="same"></div>
+        </div>
+        <div class="row">
+          <label for="discount">Discounts<small>Share of the full price you give away in discount codes and sales. 0 if you never discount</small></label>
+          <div class="field"><input id="discount" type="number" inputmode="decimal" step="any" min="0" placeholder="0"><span class="ad after">%</span></div>
         </div>
         <div class="row">
           <label for="tax">Tax already in that price<small>20% if UK VAT is included. 0 if tax is added at checkout, as in most of the US</small></label>
@@ -700,11 +723,25 @@ html .eyebrow.eyebrow {
   </div>
   </form>
 
+  <section class="card send" id="send-card">
+    <h3>Send your numbers to Uscale</h3>
+    <p class="lede">Finished? Send your calculator to us and we'll use it to set your targets. We need every number in parts 1 to 4 filled in first. Enter 0 where something doesn't apply.</p>
+    <div id="send-missing" class="missing" hidden></div>
+    <div id="send-done" class="sent" hidden></div>
+    <div class="send-grid">
+      <div><label for="sb-name">Your name</label><input id="sb-name" autocomplete="name" maxlength="120"></div>
+      <div><label for="sb-email">Email</label><input id="sb-email" type="email" autocomplete="email" maxlength="200"></div>
+      <div><label for="sb-company">Business name</label><input id="sb-company" autocomplete="organization" maxlength="160"></div>
+    </div>
+    <div class="hp" aria-hidden="true"><label for="sb-fax">Leave empty</label><input id="sb-fax" tabindex="-1" autocomplete="off"></div>
+    <button class="btn primary" type="button" id="btn-send">Submit to Uscale</button>
+  </section>
+
   <details>
     <summary>How these numbers are worked out</summary>
     <div class="notes">
       <p>Costs fall into three buckets. <b>Delivery</b>: product, shipping, packaging, fees and refunds, which sit inside the profit on each order. <b>Marketing</b>: ads and creators, which make up the cost per new customer. <b>Running costs</b>: staff, rent, software and agency fees, which are paid from the gap between the two.</p>
-      <p><code>Profit on an order = price − tax in the price − refunds − product − shipping − packaging − other costs − card fees</code>. Refunded orders lose their revenue and the product goes back into stock, but delivery, packaging and card fees are not recovered. A repeat order's product cost is scaled to its size.</p>
+      <p><code>Profit on an order = full price − discounts − tax in the price − refunds − product − shipping − packaging − other costs − card fees</code>. Discounts come off the full price before anything else, so the break-even ROAS is worked out on what customers actually pay. Refunded orders lose their revenue and the product goes back into stock, but delivery, packaging and card fees are not recovered. A repeat order's product cost is scaled to its size.</p>
       <p><code>90-day profit per new customer = profit on a first order + profit on a repeat order × share who buy again within 90 days × orders each of them places</code>. The 12-month figure works the same way.</p>
       <p><code>Cost per new customer = (ad spend + creator fees) ÷ new customers</code>. Only first-time buyers count. All marketing spend is loaded onto them, because winning new customers is what it's for.</p>
       <p><code>Ratio = 90-day profit per new customer ÷ cost per new customer</code>. At 1:1 each customer only pays for their own marketing, with nothing left for running costs. At 2:1 half of each customer's profit goes on winning them. At 3:1 a third does.</p>
@@ -733,10 +770,10 @@ html .eyebrow.eyebrow {
 <script>
 (function(){
   const $ = id => document.getElementById(id);
-  const IDS = ['aovN','aovR','tax','product','shipping','packfulfil','other','feePct','returns',
+  const IDS = ['aovN','aovR','discount','tax','product','shipping','packfulfil','other','feePct','returns',
     'sales','orders','newCust','retRate','rr90','k90','rr12','k12','staff','rent','software','agency','overheads','ptax',
     'ratio','goal','metaSpend','googleSpend','creators','metaRev','googleRev','organicRev','prevSales','prevNew','prevSpend'];
-  const EXAMPLE = {aovN:52, aovR:60, tax:20, product:11.5, shipping:3.95, packfulfil:1.8, other:0.4, feePct:2.2, returns:4,
+  const EXAMPLE = {aovN:52, aovR:60, discount:10, tax:20, product:11.5, shipping:3.95, packfulfil:1.8, other:0.4, feePct:2.2, returns:4,
     sales:62000, orders:1080, newCust:720, retRate:33, rr90:24, k90:1.2, rr12:42, k12:1.8,
     staff:3500, rent:500, software:400, agency:2000, overheads:400, ptax:25, ratio:2, goal:90000,
     metaSpend:12000, googleSpend:'', creators:1200, metaRev:31500, googleRev:'', organicRev:8200,
@@ -748,7 +785,7 @@ html .eyebrow.eyebrow {
     balanced: {google: .20, organic: .10, none: .35},
     generous: {google: .30, organic: .20, none: .50},
   };
-  let isExample = true, preset = 'balanced';
+  let isExample = false, preset = 'balanced';
 
   const cur = () => $('currency').value;
   const n = id => { const v = parseFloat($(id).value); return isFinite(v) ? v : 0; };
@@ -769,13 +806,16 @@ html .eyebrow.eyebrow {
 
   // Everything is worked out here; the render functions only display it.
   function compute(){
-    const aovN = n('aovN'), aovR = has('aovR') ? n('aovR') : aovN;
+    // Order values are typed at full price. Everything below runs on what the customer actually pays.
+    const disc = Math.min(n('discount'), 99) / 100;
+    const aovListN = n('aovN'), aovListR = has('aovR') ? n('aovR') : aovListN;
+    const aovN = aovListN * (1 - disc), aovR = aovListR * (1 - disc);
     const tax = n('tax') / 100, r = Math.min(n('returns'), 100) / 100, fee = n('feePct') / 100;
     const shipping = n('shipping'), packfulfil = n('packfulfil'), other = n('other');
     const order = v => {
       const net = v / (1 + tax), taxAmt = v - net, refunds = net * r, netRev = net - refunds;
       const product = aovN > 0 ? n('product') * (v / aovN) * (1 - r) : 0, fees = v * fee;
-      return {v, taxAmt, refunds, netRev, product, shipping, packfulfil, other, fees,
+      return {v, disc: disc < 1 ? v / (1 - disc) - v : 0, taxAmt, refunds, netRev, product, shipping, packfulfil, other, fees,
         cm: netRev - product - shipping - packfulfil - other - fees};
     };
     const first = order(aovN), rep = order(aovR);
@@ -860,7 +900,7 @@ html .eyebrow.eyebrow {
     }
 
     const prevSales = n('prevSales'), prevNew = n('prevNew'), prevSpend = n('prevSpend');
-    return {aovN, aovR, tax, r, first, rep, valid, beRoas1, hasRr90, hasRr12, rep90, rep12, p90, r90, g90, p12,
+    return {aovN, aovR, aovListN, disc, tax, r, first, rep, valid, beRoas1, hasRr90, hasRr12, rep90, rep12, p90, r90, g90, p12,
       sales, orders, newCust, running, ptax, monthNet, f, coverCost, minRatio, ratio, tCost, tMargin, tNewRoas,
       hasMonth, newSales, repSales, C, NR, storeAov, expAov, retSales,
       hasGoogle, metaSpend, googleSpend, creators, adSpend, mkt, ncac, actRatio, roas, profitPre, profit, profitAfterTax, state,
@@ -915,11 +955,11 @@ html .eyebrow.eyebrow {
   }).join('');
 
   function renderBreakdown(k){
-    const bar = $('bar'), split = $('split'), o = k.first;
+    const bar = $('bar'), split = $('split'), o = k.first, base = k.aovListN;
     if (!k.valid) { bar.innerHTML = ''; split.innerHTML = '<p class="empty">Enter a first order value and costs to see the breakdown.</p>'; $('bd-title').textContent = "Where a first order's money goes"; $('bd-sub').textContent = ''; return; }
-    $('bd-title').textContent = 'Where every ' + money(k.aovN) + ' first order goes';
+    $('bd-title').textContent = 'Where every ' + money(base) + ' first order goes';
     const costs = [
-      ['Tax', o.taxAmt, 'hatch'], ['Refunds', o.refunds, '#3A4741'], ['Product', o.product, '#5A6A61'],
+      ['Discounts', o.disc, '#2F3B35'], ['Tax', o.taxAmt, 'hatch'], ['Refunds', o.refunds, '#3A4741'], ['Product', o.product, '#5A6A61'],
       ['Shipping', o.shipping, '#7C8D83'], ['Packaging and handling', o.packfulfil, '#9FAAA1'], ['Other costs', o.other, '#B3BCB3'], ['Card processing', o.fees, '#C7CEC4'],
     ];
     const costSum = costs.reduce((s, c) => s + c[1], 0);
@@ -928,19 +968,19 @@ html .eyebrow.eyebrow {
       const pl = o.cm - k.ncac;
       $('bd-sub').textContent = "against last month's cost per new customer";
       keep = [['Cost to win the customer', k.ncac, 'var(--amber)'], ['Profit on the first order', Math.max(0, pl), 'var(--green)']];
-      total = Math.max(k.aovN, costSum + k.ncac);
-      right += li('Cost to win the customer', money(k.ncac), pct(k.ncac / k.aovN, 0), 'var(--amber)', true);
+      total = Math.max(base, costSum + k.ncac);
+      right += li('Cost to win the customer', money(k.ncac), pct(k.ncac / base, 0), 'var(--amber)', true);
       right += pl >= 0
-        ? li('Profit on the first order', '<span class="pos-v">' + money(pl) + '</span>', pct(pl / k.aovN, 0), 'var(--green)', true)
-        : li('Still to earn back from repeat orders', '<span class="neg-v">' + money(pl) + '</span>', pct(pl / k.aovN, 0), 'var(--red)', true);
+        ? li('Profit on the first order', '<span class="pos-v">' + money(pl) + '</span>', pct(pl / base, 0), 'var(--green)', true)
+        : li('Still to earn back from repeat orders', '<span class="neg-v">' + money(pl) + '</span>', pct(pl / base, 0), 'var(--red)', true);
     } else {
       $('bd-sub').textContent = 'add new customers and spend to compare';
       keep = [['Left for marketing, running costs and profit', Math.max(0, o.cm), 'var(--green)']];
-      total = Math.max(k.aovN, costSum + Math.max(0, o.cm));
-      right += li('Left for marketing, running costs and profit', money(o.cm), pct(o.cm / k.aovN, 0), 'var(--green)', true);
+      total = Math.max(base, costSum + Math.max(0, o.cm));
+      right += li('Left for marketing, running costs and profit', money(o.cm), pct(o.cm / base, 0), 'var(--green)', true);
     }
-    bar.innerHTML = segs(costs, total, k.aovN) + segs(keep, total, k.aovN);
-    split.innerHTML = '<ul>' + costs.filter(c => c[1] > 0).map(c => li(c[0], money(c[1]), pct(c[1] / k.aovN, 0), c[2])).join('') + '</ul><ul>' + right + '</ul>';
+    bar.innerHTML = segs(costs, total, base) + segs(keep, total, base);
+    split.innerHTML = '<ul>' + costs.filter(c => c[1] > 0).map(c => li(c[0], money(c[1]), pct(c[1] / base, 0), c[2])).join('') + '</ul><ul>' + right + '</ul>';
   }
 
   function renderCustomers(k){
@@ -1223,6 +1263,7 @@ html .eyebrow.eyebrow {
       'Part 1, an order',
       'First order value: ' + inMoney('aovN'),
       'Repeat order value: ' + inMoney('aovR'),
+      'Discounts: ' + inPct('discount'),
       'Tax already in the price: ' + inPct('tax'),
       'Product cost per first order: ' + inMoney('product'),
       'Shipping per order: ' + inMoney('shipping'),
@@ -1288,6 +1329,85 @@ html .eyebrow.eyebrow {
     } catch (e) { toast('Copy blocked by the browser'); }
   }
 
+
+  // ————— Submit to Uscale —————
+  const SUBMIT_API = (new URLSearchParams(location.search).get('api') || 'https://onboarding.uscale.co.uk').replace(/\/$/, '');
+  const REQUIRED = [
+    ['aovN', 'First order value'], ['discount', 'Discounts (0 if you never discount)'], ['tax', 'Tax already in the price (0 if none)'],
+    ['product', 'Product cost per order'], ['shipping', 'Shipping per order'], ['feePct', 'Card processing fee'],
+    ['returns', 'Refunds'], ['rr90', 'Share who buy again within 90 days'],
+    ['sales', "Last month's total sales"], ['orders', 'Orders last month'], ['newCust', 'New customers last month'],
+    ['metaSpend', 'Meta ad spend last month'], ['ratio', 'Target ratio'],
+  ];
+  const RUNNING = ['staff', 'rent', 'software', 'agency', 'overheads'];
+  const sentOk = { v: false };
+
+  function missingList(){
+    const out = [];
+    REQUIRED.forEach(([id, label]) => { if (!has(id)) out.push({id, label}); });
+    if (!RUNNING.some(has)) out.push({id: 'staff', label: 'Monthly running costs (staff, rent, software, agency or other; enter 0 if none)'});
+    if (has('aovN') && n('aovN') <= 0) out.push({id: 'aovN', label: 'First order value must be more than 0'});
+    if (has('ratio') && n('ratio') <= 0) out.push({id: 'ratio', label: 'Target ratio must be more than 0'});
+    const exMatches = IDS.filter(id => has(id) && EXAMPLE[id] !== '' && parseFloat($(id).value) === parseFloat(EXAMPLE[id])).length;
+    if (isExample || exMatches >= 7) out.push({id: 'aovN', label: 'These still look like the example numbers. Clear the example and enter your own'});
+    return out;
+  }
+
+  function showMissing(list){
+    const box = $('send-missing');
+    if (!list.length) { box.hidden = true; box.innerHTML = ''; return; }
+    box.hidden = false;
+    box.innerHTML = '<p>To submit, fill in the missing numbers first:</p><ul>' + list.map(m => '<li><a data-go="' + m.id + '">' + m.label + '</a></li>').join('') + '</ul>';
+  }
+
+  async function submitToUscale(){
+    const btn = $('btn-send');
+    if (sentOk.v) return;
+    const list = missingList();
+    const name = $('sb-name').value.trim(), email = $('sb-email').value.trim(), company = $('sb-company').value.trim();
+    ['sb-name', 'sb-email', 'sb-company'].forEach(id => $(id).classList.remove('bad'));
+    if (name.length < 2) { $('sb-name').classList.add('bad'); list.push({id: 'sb-name', label: 'Your name'}); }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { $('sb-email').classList.add('bad'); list.push({id: 'sb-email', label: 'A valid email address'}); }
+    if (!company) { $('sb-company').classList.add('bad'); list.push({id: 'sb-company', label: 'Your business name'}); }
+    showMissing(list);
+    if (list.length) { $('send-missing').scrollIntoView({behavior: 'smooth', block: 'center'}); return; }
+
+    const k = compute();
+    const inputs = {}; IDS.forEach(id => { inputs[id] = $(id).value.trim(); });
+    inputs.hasGoogle = $('hasGoogle').checked;
+    const metrics = {
+      breakEvenRoasFirstOrder: k.beRoas1, profitFirstOrder: k.first.cm, profitRepeatOrder: k.rep.cm,
+      profit90: k.p90, profit12m: k.p12, maxCostNewCustomer: k.p90, coverRunningCost: k.coverCost, minRatioCoverRunning: k.minRatio,
+      targetRatio: k.ratio, targetCostNewCustomer: k.tCost, targetFirstOrderRoas: k.tNewRoas, targetNetMargin: k.tMargin,
+      runningCostsMonthly: k.running, runningCostShare: k.f,
+      actualCostNewCustomer: k.ncac, actualRatio: k.actRatio, storeRoas: k.roas, monthProfit: k.profit,
+    };
+    btn.disabled = true; btn.textContent = 'Sending…';
+    try {
+      const res = await fetch(SUBMIT_API + '/api/calculator-submit', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({contact: {name, email, company}, currency: cur(), inputs, metrics, report: summary(), pageUrl: location.href.split('?')[0], company_fax: $('sb-fax').value}),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.ok) {
+        sentOk.v = true; btn.textContent = 'Submitted';
+        const d = $('send-done'); d.hidden = false; d.textContent = 'Thanks ' + name.split(' ')[0] + ', your numbers are with us. We will be in touch with your targets.';
+        showMissing([]); d.scrollIntoView({behavior: 'smooth', block: 'center'});
+        return;
+      }
+      if (Array.isArray(data.missing) && data.missing.length) { showMissing(data.missing.map(label => ({id: 'aovN', label}))); }
+      else showMissing([{id: 'sb-name', label: data.error || 'Something went wrong sending this. Please try again in a minute.'}]);
+    } catch (e) {
+      showMissing([{id: 'sb-name', label: 'We could not reach our server. Check your connection and try again.'}]);
+    }
+    btn.disabled = false; btn.textContent = 'Submit to Uscale';
+  }
+  $('send-missing').addEventListener('click', e => {
+    const a = e.target.closest('[data-go]'); if (!a) return;
+    const el = $(a.dataset.go); if (el) { el.scrollIntoView({behavior: 'smooth', block: 'center'}); el.focus({preventScroll: true}); }
+  });
+  $('btn-send').addEventListener('click', submitToUscale);
+
   // Text with a {c} placeholder for the currency symbol
   document.querySelectorAll('.chapter p, label').forEach(e => { if (e.innerHTML.includes('{c}')) e.dataset.c = e.innerHTML; });
 
@@ -1350,6 +1470,6 @@ html .eyebrow.eyebrow {
   $('btn-clear').addEventListener('click', () => { fill(BLANK); isExample = false; render(); $('aovN').focus(); });
   $('btn-copy').addEventListener('click', copy);
 
-  fill(EXAMPLE); render();
+  fill(BLANK); render();
 })();
 </script>
