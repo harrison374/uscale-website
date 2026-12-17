@@ -2,8 +2,8 @@
 window.FUNNEL_CONFIG = {
   // Calendly event each funnel books into, e.g. "https://calendly.com/harrison-uscale/free-audit"
   calendly: {
-    "new-customers": "https://calendly.com/harrison-uscale/30min?primary_color=53b536",
-    "scaling-plan": "https://calendly.com/harrison-uscale/30min?primary_color=53b536"
+    "new-customers": "https://calendly.com/harrison-uscale/30min?primary_color=12804b",
+    "scaling-plan": "https://calendly.com/harrison-uscale/30min?primary_color=12804b"
   },
   // Uscale's own Meta pixel ID
   pixelId: "",
