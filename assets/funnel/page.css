@@ -123,3 +123,4 @@ body:not(.thanks){display:flow-root;}
 /* Black funnel: the line above the headline calls out who it is for */
 body:not(.light) .eyebrow{font-size:clamp(20px,2.1vw,27px);font-weight:800;line-height:1.25;letter-spacing:-.01em;color:#56EDA5;}
 @media(max-width:700px){.hero{padding-left:26px;padding-right:26px;}.apply-card,.light .apply-card{margin-left:-12px;margin-right:-12px;}.light .hero h1{font-size:26px;}}
+.light:not(.book):not(.thanks) .eyebrow{font-size:clamp(21px,2.2vw,28px);font-weight:800;line-height:1.25;letter-spacing:-.01em;text-transform:none;}
