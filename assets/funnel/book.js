@@ -15,7 +15,8 @@
     window.addEventListener("message", function (e) {
       if (e.origin !== "https://calendly.com" || !e.data || e.data.event !== "calendly.page_height") return;
       var f = box.querySelector("iframe"), h = parseInt(e.data.payload && e.data.payload.height, 10);
-      if (f && h) { f.style.height = h + "px"; box.style.height = h + "px"; }
+      if (f && h) { h = Math.max(h, box.offsetHeight); // only ever grow, so the page never jumps
+        f.style.height = h + "px"; box.style.height = h + "px"; }
     });
   }
   var o = document.getElementById("exitPopup"), shown = false, from;

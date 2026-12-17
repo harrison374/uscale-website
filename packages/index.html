@@ -10,9 +10,8 @@
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0F1714">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="../assets/fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 400 800; font-display: swap; src: url(../assets/fonts/jakarta-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; } @font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 400 800; font-display: swap; src: url(../assets/fonts/jakarta-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }</style>
 <style>
 body{margin:0}img{max-width:100%}[hidden]{display:none!important}
 
@@ -494,11 +493,11 @@ html .eyebrow.eyebrow {
         </div>
       </div>
       <div class="vid-row">
-        <figure class="vid"><video data-src="video/v1.mp4" poster="video/v1.jpg" playsinline preload="none" aria-label="UGC ad for a beauty brand"></video><button type="button" class="vid-play" aria-label="Play UGC video"><span></span></button><figcaption><span class="fmt">UGC</span><span>Beauty</span></figcaption></figure>
-        <figure class="vid"><video data-src="video/v2.mp4" poster="video/v2.jpg" playsinline preload="none" aria-label="UGC ad for a nail polish brand"></video><button type="button" class="vid-play" aria-label="Play UGC video"><span></span></button><figcaption><span class="fmt">UGC</span><span>Nail polish</span></figcaption></figure>
-        <figure class="vid"><video data-src="video/v3.mp4" poster="video/v3.jpg" playsinline preload="none" aria-label="Founder-led ad for a fashion bags brand"></video><button type="button" class="vid-play" aria-label="Play Founder-led video"><span></span></button><figcaption><span class="fmt">Founder-led</span><span>Fashion bags</span></figcaption></figure>
-        <figure class="vid"><video data-src="video/v4.mp4" poster="video/v4.jpg" playsinline preload="none" aria-label="Motion graphics ad for a auction deals brand"></video><button type="button" class="vid-play" aria-label="Play Motion graphics video"><span></span></button><figcaption><span class="fmt">Motion graphics</span><span>Auction deals</span></figcaption></figure>
-        <figure class="vid"><video data-src="video/v5.mp4" poster="video/v5.jpg" playsinline preload="none" aria-label="AI video ad for a home security brand"></video><button type="button" class="vid-play" aria-label="Play AI video video"><span></span></button><figcaption><span class="fmt">AI video</span><span>Home security</span></figcaption></figure>
+        <figure class="vid"><video data-src="video/v1.mp4" data-poster="video/v1.jpg" playsinline preload="none" aria-label="UGC ad for a beauty brand"></video><button type="button" class="vid-play" aria-label="Play UGC video"><span></span></button><figcaption><span class="fmt">UGC</span><span>Beauty</span></figcaption></figure>
+        <figure class="vid"><video data-src="video/v2.mp4" data-poster="video/v2.jpg" playsinline preload="none" aria-label="UGC ad for a nail polish brand"></video><button type="button" class="vid-play" aria-label="Play UGC video"><span></span></button><figcaption><span class="fmt">UGC</span><span>Nail polish</span></figcaption></figure>
+        <figure class="vid"><video data-src="video/v3.mp4" data-poster="video/v3.jpg" playsinline preload="none" aria-label="Founder-led ad for a fashion bags brand"></video><button type="button" class="vid-play" aria-label="Play Founder-led video"><span></span></button><figcaption><span class="fmt">Founder-led</span><span>Fashion bags</span></figcaption></figure>
+        <figure class="vid"><video data-src="video/v4.mp4" data-poster="video/v4.jpg" playsinline preload="none" aria-label="Motion graphics ad for a auction deals brand"></video><button type="button" class="vid-play" aria-label="Play Motion graphics video"><span></span></button><figcaption><span class="fmt">Motion graphics</span><span>Auction deals</span></figcaption></figure>
+        <figure class="vid"><video data-src="video/v5.mp4" data-poster="video/v5.jpg" playsinline preload="none" aria-label="AI video ad for a home security brand"></video><button type="button" class="vid-play" aria-label="Play AI video video"><span></span></button><figcaption><span class="fmt">AI video</span><span>Home security</span></figcaption></figure>
       </div>
     </div>
   </section>
@@ -758,5 +757,14 @@ html .eyebrow.eyebrow {
 })();
 </script>
 
+<script>
+/* Video covers load only when their section is close to the screen */
+window.addEventListener('load', function () {
+  function set(root) { root.querySelectorAll('video[data-poster]').forEach(function (v) { v.poster = v.getAttribute('data-poster'); v.removeAttribute('data-poster'); }); }
+  if (!('IntersectionObserver' in window)) return set(document);
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); set(e.target); } }); }, { rootMargin: '900px 0px' });
+  document.querySelectorAll('section').forEach(function (s) { if (s.querySelector('video[data-poster]')) io.observe(s); });
+});
+</script>
 </body>
 </html>

@@ -8,9 +8,11 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0F1714">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="../assets/fonts/poppins-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/poppins-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/poppins-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/poppins-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face { font-family: 'Poppins'; font-style: normal; font-weight: 400; font-display: swap; src: url(../assets/fonts/poppins-400-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; } @font-face { font-family: 'Poppins'; font-style: normal; font-weight: 400; font-display: swap; src: url(../assets/fonts/poppins-400-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; } @font-face { font-family: 'Poppins'; font-style: normal; font-weight: 500; font-display: swap; src: url(../assets/fonts/poppins-500-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; } @font-face { font-family: 'Poppins'; font-style: normal; font-weight: 500; font-display: swap; src: url(../assets/fonts/poppins-500-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; } @font-face { font-family: 'Poppins'; font-style: normal; font-weight: 600; font-display: swap; src: url(../assets/fonts/poppins-600-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; } @font-face { font-family: 'Poppins'; font-style: normal; font-weight: 600; font-display: swap; src: url(../assets/fonts/poppins-600-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; } @font-face { font-family: 'Poppins'; font-style: normal; font-weight: 700; font-display: swap; src: url(../assets/fonts/poppins-700-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; } @font-face { font-family: 'Poppins'; font-style: normal; font-weight: 700; font-display: swap; src: url(../assets/fonts/poppins-700-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }</style>
 <link rel="stylesheet" href="../assets/funnel/page.css">
 <link rel="stylesheet" href="../assets/funnel/form.css">
 </head>
@@ -39,28 +41,28 @@
   <div class="marquee">
     <div class="marquee-track">
       <div>
-        <img src="../assets/funnel/logos/mowe.png" alt="Mowe Beauty">
-        <img src="../assets/funnel/logos/brylamar.png" alt="Brylamar">
-        <img src="../assets/funnel/logos/peela.png" alt="Peela">
-        <img src="../assets/funnel/logos/xoomii.png" alt="Xoomii">
-        <img src="../assets/funnel/logos/triangle-liquidators.png" alt="Triangle Liquidators" class="tall">
-        <img src="../assets/funnel/logos/tech-clearance.png" alt="Tech Clearance" class="thin">
-        <img src="../assets/funnel/logos/hades-bollards.png" alt="Hades Bollards" class="tall">
-        <img src="../assets/funnel/logos/aspire.png" alt="Aspire">
-        <img src="../assets/funnel/logos/boy-box.png" alt="Boy Box">
-        <img src="../assets/funnel/logos/squeak-n-snap.png" alt="Squeak N Snap" class="tall">
+        <img src="../assets/funnel/logos/mowe.png" width="381" height="112" alt="Mowe Beauty">
+        <img src="../assets/funnel/logos/brylamar.png" width="356" height="88" alt="Brylamar">
+        <img src="../assets/funnel/logos/peela.png" width="311" height="112" alt="Peela">
+        <img src="../assets/funnel/logos/xoomii.png" width="400" height="87" alt="Xoomii">
+        <img src="../assets/funnel/logos/triangle-liquidators.png" width="333" height="112" alt="Triangle Liquidators" class="tall">
+        <img src="../assets/funnel/logos/tech-clearance.png" width="400" height="31" alt="Tech Clearance" class="thin">
+        <img src="../assets/funnel/logos/hades-bollards.png" width="137" height="112" alt="Hades Bollards" class="tall">
+        <img src="../assets/funnel/logos/aspire.png" width="400" height="95" alt="Aspire">
+        <img src="../assets/funnel/logos/boy-box.png" width="152" height="43" alt="Boy Box">
+        <img src="../assets/funnel/logos/squeak-n-snap.png" width="208" height="112" alt="Squeak N Snap" class="tall">
       </div>
       <div aria-hidden="true">
-        <img src="../assets/funnel/logos/mowe.png" alt="">
-        <img src="../assets/funnel/logos/brylamar.png" alt="">
-        <img src="../assets/funnel/logos/peela.png" alt="">
-        <img src="../assets/funnel/logos/xoomii.png" alt="">
-        <img src="../assets/funnel/logos/triangle-liquidators.png" alt="" class="tall">
-        <img src="../assets/funnel/logos/tech-clearance.png" alt="" class="thin">
-        <img src="../assets/funnel/logos/hades-bollards.png" alt="" class="tall">
-        <img src="../assets/funnel/logos/aspire.png" alt="">
-        <img src="../assets/funnel/logos/boy-box.png" alt="">
-        <img src="../assets/funnel/logos/squeak-n-snap.png" alt="" class="tall">
+        <img src="../assets/funnel/logos/mowe.png" width="381" height="112" alt="">
+        <img src="../assets/funnel/logos/brylamar.png" width="356" height="88" alt="">
+        <img src="../assets/funnel/logos/peela.png" width="311" height="112" alt="">
+        <img src="../assets/funnel/logos/xoomii.png" width="400" height="87" alt="">
+        <img src="../assets/funnel/logos/triangle-liquidators.png" width="333" height="112" alt="" class="tall">
+        <img src="../assets/funnel/logos/tech-clearance.png" width="400" height="31" alt="" class="thin">
+        <img src="../assets/funnel/logos/hades-bollards.png" width="137" height="112" alt="" class="tall">
+        <img src="../assets/funnel/logos/aspire.png" width="400" height="95" alt="">
+        <img src="../assets/funnel/logos/boy-box.png" width="152" height="43" alt="">
+        <img src="../assets/funnel/logos/squeak-n-snap.png" width="208" height="112" alt="" class="tall">
       </div>
     </div>
   </div>

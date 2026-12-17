@@ -11,9 +11,8 @@
 <meta name="theme-color" content="#0F1714">
 <script>document.documentElement.classList.add('js');</script>
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="../assets/fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 400 800; font-display: swap; src: url(../assets/fonts/jakarta-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; } @font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 400 800; font-display: swap; src: url(../assets/fonts/jakarta-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }</style>
 <style>
   :root {
     --ink: #0F1714;
@@ -773,7 +772,7 @@
 
     <div class="block reel-block reveal">
       <div class="reel" data-src="media/brylamar/" role="region" aria-label="Brylamar ads">
-        <ul class="reel-track"><li class="creative is-video"><video src="media/brylamar/c1.mp4" poster="media/brylamar/c1-poster.webp" muted playsinline loop preload="none"></video></li><li class="creative"><img src="media/brylamar/c4.webp" alt="" decoding="async"></li><li class="creative is-video"><video src="media/brylamar/c2.mp4" poster="media/brylamar/c2-poster.webp" muted playsinline loop preload="none"></video></li><li class="creative is-video"><video src="media/brylamar/c3.mp4" poster="media/brylamar/c3-poster.webp" muted playsinline loop preload="none"></video></li><li class="creative is-video"><video src="media/brylamar/c5.mp4" poster="media/brylamar/c5-poster.webp" muted playsinline loop preload="none"></video></li><li class="creative is-video"><video src="media/brylamar/c6.mp4" poster="media/brylamar/c6-poster.webp" muted playsinline loop preload="none"></video></li></ul>
+        <ul class="reel-track"><li class="creative is-video"><video src="media/brylamar/c1.mp4" poster="media/brylamar/c1-poster.webp" muted playsinline loop preload="none"></video></li><li class="creative"><img src="media/brylamar/c4.webp" alt="" loading="lazy" decoding="async"></li><li class="creative is-video"><video src="media/brylamar/c2.mp4" poster="media/brylamar/c2-poster.webp" muted playsinline loop preload="none"></video></li><li class="creative is-video"><video src="media/brylamar/c3.mp4" poster="media/brylamar/c3-poster.webp" muted playsinline loop preload="none"></video></li><li class="creative is-video"><video src="media/brylamar/c5.mp4" poster="media/brylamar/c5-poster.webp" muted playsinline loop preload="none"></video></li><li class="creative is-video"><video src="media/brylamar/c6.mp4" poster="media/brylamar/c6-poster.webp" muted playsinline loop preload="none"></video></li></ul>
       </div>
     </div>
 
@@ -867,7 +866,7 @@
 
     <div class="block reel-block reveal">
       <div class="reel" data-src="media/mowe-beauty/" role="region" aria-label="Mowe Beauty ads">
-        <ul class="reel-track"><li class="creative"><img src="media/mowe-beauty/c1.webp" alt="" decoding="async"></li><li class="creative is-video"><video src="media/mowe-beauty/c4.mp4" poster="media/mowe-beauty/c4-poster.webp" muted playsinline loop preload="none"></video></li><li class="creative"><img src="media/mowe-beauty/c2.webp" alt="" decoding="async"></li><li class="creative is-video"><video src="media/mowe-beauty/c5.mp4" poster="media/mowe-beauty/c5-poster.webp" muted playsinline loop preload="none"></video></li><li class="creative"><img src="media/mowe-beauty/c3.webp" alt="" decoding="async"></li><li class="creative is-video"><video src="media/mowe-beauty/c6.mp4" poster="media/mowe-beauty/c6-poster.webp" muted playsinline loop preload="none"></video></li></ul>
+        <ul class="reel-track"><li class="creative"><img src="media/mowe-beauty/c1.webp" alt="" loading="lazy" decoding="async"></li><li class="creative is-video"><video src="media/mowe-beauty/c4.mp4" poster="media/mowe-beauty/c4-poster.webp" muted playsinline loop preload="none"></video></li><li class="creative"><img src="media/mowe-beauty/c2.webp" alt="" loading="lazy" decoding="async"></li><li class="creative is-video"><video src="media/mowe-beauty/c5.mp4" poster="media/mowe-beauty/c5-poster.webp" muted playsinline loop preload="none"></video></li><li class="creative"><img src="media/mowe-beauty/c3.webp" alt="" loading="lazy" decoding="async"></li><li class="creative is-video"><video src="media/mowe-beauty/c6.mp4" poster="media/mowe-beauty/c6-poster.webp" muted playsinline loop preload="none"></video></li></ul>
       </div>
     </div>
 
@@ -1221,7 +1220,7 @@
       v.muted = true;
       li.appendChild(v);
     } else {
-      li.appendChild(el('img', { src: base + c.file, alt: brand + ' ad ' + (i + 1), decoding: 'async' }));
+      li.appendChild(el('img', { src: base + c.file, alt: brand + ' ad ' + (i + 1), loading: 'lazy', decoding: 'async' }));
     }
     return li;
   }
