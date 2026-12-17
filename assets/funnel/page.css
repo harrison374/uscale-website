@@ -69,14 +69,15 @@ a{color:var(--mark);}
 
 /* Uscale look: colour and graphics only, the layout above stays as it is */
 html{color-scheme:dark;background:#0F1714;}html:has(.light){color-scheme:light;background:#F4FBF7;}
-body{position:relative;background:radial-gradient(1100px 620px at 50% -6%,rgba(44,195,123,.26),transparent 66%) no-repeat,radial-gradient(900px 620px at 0% 100%,rgba(44,195,123,.13),transparent 66%) no-repeat;}
+/* the headline area stays plain; glows sit beside the form and at the foot of the page */
+body{position:relative;background:radial-gradient(620px 560px at 0% 640px,rgba(44,195,123,.15),transparent 70%) no-repeat,radial-gradient(620px 560px at 100% 760px,rgba(44,195,123,.15),transparent 70%) no-repeat,radial-gradient(1200px 420px at 50% 100%,rgba(44,195,123,.17),transparent 70%) no-repeat;}
 ::selection{background:var(--green);color:var(--bg);}
 h1,h2{font-weight:800;}
 .arrows{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;}
 .arrow{position:absolute;fill:var(--green);height:auto;}
-/* sized to sit clear of the headline and form, so it reads as the Uscale arrow */
-.arrow-top{width:clamp(180px,18.8vw,400px);top:58px;right:22px;opacity:.2;}.light .arrow-top{width:clamp(190px,22.5vw,440px);}
-.arrow-low{width:clamp(150px,16vw,320px);bottom:24px;left:22px;opacity:.1;}
+/* arrows sit in the bottom corners, never behind words */
+.arrow-right{width:clamp(150px,16vw,320px);bottom:24px;right:22px;opacity:.15;}
+.arrow-left{width:clamp(150px,16vw,320px);bottom:24px;left:22px;opacity:.15;}
 @supports ((-webkit-background-clip:text) or (background-clip:text)){.hero h1 .mark,.hero h1 em{background:linear-gradient(90deg,#2CC37B,#9BEFC6);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}}
 .eyebrow{color:#7FE3B1;}
 .apply-card,.light .apply-card{background:radial-gradient(620px 300px at 100% 0%,rgba(44,195,123,.24),transparent 70%),var(--panel);box-shadow:0 30px 90px -10px rgba(44,195,123,.24);}
@@ -87,12 +88,12 @@ h1,h2{font-weight:800;}
 #calendly-widget{border-radius:14px;overflow:hidden;}
 #calendly-widget:not(.cal-missing){background:#fff;}
 .exit-modal{background:radial-gradient(460px 240px at 100% 0%,rgba(44,195,123,.2),transparent 70%),var(--panel);}
-@media(max-width:700px){.arrow-top,.light .arrow-top{width:250px;right:-14px;top:78px;opacity:.15;}}
+@media(max-width:1120px){.arrows{display:none;}}
 /* Same text widths as before, whatever the font */
 .hero h1{max-width:16.16em;}.light .hero h1{max-width:14.2em;}.sub{max-width:33.9em;}.book .sub{max-width:30.15em;}
 body:not(.thanks){display:flow-root;}
 /* Light version: scaling plan funnel and privacy page */
-.light{background:radial-gradient(1100px 640px at 50% -6%,rgba(44,195,123,.3),transparent 66%) no-repeat,radial-gradient(900px 620px at 0% 100%,rgba(44,195,123,.2),transparent 66%) no-repeat;}
+.light{background:radial-gradient(620px 560px at 0% 640px,rgba(44,195,123,.2),transparent 70%) no-repeat,radial-gradient(620px 560px at 100% 760px,rgba(44,195,123,.2),transparent 70%) no-repeat,radial-gradient(1200px 420px at 50% 100%,rgba(44,195,123,.2),transparent 70%) no-repeat;}
 .light .eyebrow{color:var(--mark);}.light .stat .n{color:var(--mark);}
 .light .apply-card{background:radial-gradient(620px 300px at 100% 0%,rgba(44,195,123,.2),transparent 70%),#fff;box-shadow:0 30px 90px -14px rgba(18,128,75,.3);}
 .light .exit-modal{background:radial-gradient(460px 240px at 100% 0%,rgba(44,195,123,.2),transparent 70%),#fff;}
