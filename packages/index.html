@@ -360,6 +360,13 @@ html .eyebrow.eyebrow {
 .book-pkg { border-radius: 16px; background: var(--card); }
 .field input, .field select { border-color: var(--field-line); border-radius: 12px; }
 </style>
+<style id="cal-style">
+.cal { width: 100%; min-width: 0; height: 700px; margin-top: 12px; }
+.cal iframe { width: 100%; height: 100%; border: 0; display: block; color-scheme: light; }
+.cal-alt { font-size: 0.9rem; color: var(--sage); }
+.cal-alt a { color: var(--green); text-underline-offset: 3px; }
+.close .wrap { justify-items: stretch; }
+</style>
 </head>
 <body>
 <header class="topbar">
@@ -372,7 +379,7 @@ html .eyebrow.eyebrow {
       <a href="#faq">FAQ</a>
       <a href="/case-studies/">Case Studies</a>
     </nav>
-    <a class="btn btn-solid" href="https://calendly.com/harrison-uscale/30min" target="_blank" rel="noopener" data-book>Book a call</a>
+    <a class="btn btn-solid" href="#book">Book a call</a>
   </div>
 </header>
 
@@ -386,7 +393,7 @@ html .eyebrow.eyebrow {
       <h1>Profitable growth, engineered. <em>From first concept to scale.</em></h1>
       <p class="lede">Packages built for every stage of ecommerce growth. One engine for paid social, and more channels as you scale.</p>
       <div class="hero-ctas">
-        <a class="btn btn-solid" href="https://calendly.com/harrison-uscale/30min" target="_blank" rel="noopener" data-book>Book a discovery call</a>
+        <a class="btn btn-solid" href="#book">Book a discovery call</a>
         <a class="btn btn-ghost" href="#builder">Build your package</a>
       </div>
     </div>
@@ -406,7 +413,7 @@ html .eyebrow.eyebrow {
         <div class="price-stack"><p class="price"><b>£1,997</b><span>/ mo</span></p><p class="usd">≈ $2,610 USD / mo</p></div>
         <p class="term"><strong>3-month minimum.</strong> Built around 8 new creative concepts a month, with ongoing iteration cycles on what works.</p>
         <div class="core-ctas">
-          <a class="btn btn-solid" href="https://calendly.com/harrison-uscale/30min" target="_blank" rel="noopener" data-book>Book a discovery call</a>
+          <a class="btn btn-solid" href="#book">Book a discovery call</a>
           <a class="btn btn-ghost" href="all/">See all packages</a>
         </div>
       </div>
@@ -618,7 +625,7 @@ html .eyebrow.eyebrow {
         <ul class="lines" id="lines"><li><span>Growth</span><span>£1,997</span></li></ul>
         <div class="total"><span>Monthly total</span><b id="total">£1,997</b><small id="total-note">per month</small></div>
         <p class="fine" id="term-note">The Growth package has a 3-month minimum.</p>
-        <a class="btn btn-solid" href="https://calendly.com/harrison-uscale/30min" target="_blank" rel="noopener" data-book>Book a discovery call</a>
+        <a class="btn btn-solid" href="#book">Book a discovery call</a>
       </aside>
     </form>
   </section>
@@ -642,7 +649,7 @@ html .eyebrow.eyebrow {
   </section>
 
   <!-- CLOSE -->
-  <section class="close" id="start">
+  <section class="close" id="book">
     <svg class="hero-arrow" viewBox="57 8 51 51" aria-hidden="true">
       <polygon fill="#2CC37B" points="57.6 8.97 57.6 29.6 72.5 29.6 57.6 44.5 57.6 58.79 72.49 58.79 86.97 44.31 86.97 58.79 107.6 58.79 107.6 8.97 57.6 8.97"/>
     </svg>
@@ -650,8 +657,9 @@ html .eyebrow.eyebrow {
       <p class="eyebrow">Next step</p>
       <h2>Ready to scale?</h2>
       <p>Book a discovery call. We'll look at where your account is today and which package fits.</p>
-      <a class="btn btn-solid" href="https://calendly.com/harrison-uscale/30min" target="_blank" rel="noopener" data-book>Book a discovery call</a>
       <p class="meta">30 min · Google Meet · Free</p>
+      <div class="cal" id="cal"></div>
+      <p class="cal-alt">Calendar not loading? <a href="https://calendly.com/harrison-uscale/30min" target="_blank" rel="noopener">Open it in a new tab</a>.</p>
     </div>
   </section>
 </main>
@@ -664,6 +672,7 @@ html .eyebrow.eyebrow {
 </footer>
 
 
+<script src="/assets/booking.js"></script>
 <script>
 (function () {
   var form = document.getElementById('builder-form');
@@ -703,10 +712,9 @@ html .eyebrow.eyebrow {
 </script>
 <script>
 (function () {
-  // Passes the built package to Calendly (shown under the booking's UTM content), and restores it from ?pkg= on the site.
+  // Passes the built package to the Calendly calendar (shown under the booking's UTM content), and restores it from ?pkg= on the site.
   var form = document.getElementById('builder-form');
   if (!form) return;
-  var BOOK = 'https://calendly.com/harrison-uscale/30min';
   var MAP = { core: 'opt-core', google: 'opt-google', ugc: 'opt-ugc' };
   var RADIOS = ['tt-essentials', 'tt-advanced'];
   function current() {
@@ -715,12 +723,7 @@ html .eyebrow.eyebrow {
     RADIOS.forEach(function (id) { var el = document.getElementById(id); if (el && el.checked) keys.push(id); });
     return keys.join(',');
   }
-  function syncLinks() {
-    document.querySelectorAll('a[data-book]').forEach(function (a) { a.href = bookUrl(); });
-  }
-  function bookUrl() { var pkg = current(); return BOOK + (pkg ? '?utm_content=' + encodeURIComponent(pkg) : ''); }
-  // Older shared links end in #book: send them straight to Calendly.
-  function hashBooks() { if (location.hash === '#book') location.replace(bookUrl()); }
+  function syncPackage() { if (window.setBookingPackage) window.setBookingPackage(current()); }
   try {
     var pkg = new URLSearchParams(location.search).get('pkg');
     if (pkg !== null) {
@@ -732,10 +735,8 @@ html .eyebrow.eyebrow {
       form.dispatchEvent(new Event('change'));
     }
   } catch (e) {}
-  form.addEventListener('change', syncLinks);
-  syncLinks();
-  hashBooks();
-  window.addEventListener('hashchange', hashBooks);
+  form.addEventListener('change', syncPackage);
+  syncPackage();
 })();
 </script>
 <script>
