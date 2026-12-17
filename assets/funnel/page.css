@@ -1,3 +1,4 @@
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:800;font-display:swap;src:url(../fonts/montserrat-800-latin.woff2) format('woff2');}
 @font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 400 800; font-display: swap; src: url(../fonts/jakarta-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 400 800; font-display: swap; src: url(../fonts/jakarta-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 /* Layout for the two ad funnels and the privacy page */
@@ -124,3 +125,7 @@ body:not(.thanks){display:flow-root;}
 body:not(.light) .eyebrow{font-size:clamp(20px,2.1vw,27px);font-weight:800;line-height:1.25;letter-spacing:-.01em;color:#56EDA5;}
 @media(max-width:700px){.hero{padding-left:26px;padding-right:26px;}.apply-card,.light .apply-card{margin-left:-12px;margin-right:-12px;}.light .hero h1{font-size:26px;}}
 .light:not(.book):not(.thanks) .eyebrow{font-size:clamp(21px,2.2vw,28px);font-weight:800;line-height:1.25;letter-spacing:-.01em;text-transform:none;}
+/* Headline font: heavier than the body font, used only for headlines, the call-out line and the big numbers */
+h1,h2,body:not(.light) .eyebrow,.light:not(.book):not(.thanks) .eyebrow,.stat .n{font-family:"Montserrat","Plus Jakarta Sans",system-ui,sans-serif;font-weight:800;letter-spacing:-.03em;}
+.hero h1{max-width:18.2em;}.light .hero h1{max-width:15em;}
+@media(max-width:700px){.hero h1{font-size:25px;}.light .hero h1{font-size:25px;}}
