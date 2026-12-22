@@ -176,6 +176,11 @@ td:last-child{text-align:right;font-family:var(--mono);font-variant-numeric:tabu
 td small{display:block;color:var(--sage);font-size:12px}
 tr:last-child td{border-bottom:0}
 .neg-v{color:var(--red)} .pos-v{color:var(--green)}
+.tri th{font-weight:600;font-size:13px;color:var(--sage);text-align:right;padding:0 0 8px 12px;border-bottom:1px solid var(--hair);vertical-align:bottom}
+.tri th:first-child{text-align:left;padding-left:0}
+.tri td:nth-child(2){text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap;padding-left:12px}
+.tri td.lose{color:var(--red);white-space:normal;text-align:right;font-family:var(--body);font-weight:700}
+.tri tr.now td{background:var(--panel-2)} .tri tr.now td:first-child{padding-left:10px} .tri tr.now td:last-child{padding-right:10px}
 
 details{border-top:1px solid var(--hair);padding-top:16px;margin-top:36px}
 summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--sage)}
@@ -265,6 +270,7 @@ html .eyebrow.eyebrow {
     <div class="top-right">
       <label for="currency">Currency</label>
       <select id="currency">
+        <option value="">Choose</option>
         <option value="£">GBP £</option>
         <option value="$">USD $</option>
         <option value="€">EUR €</option>
@@ -275,7 +281,7 @@ html .eyebrow.eyebrow {
 
   <section class="intro">
     <div>
-      <p class="eyebrow">Profit calculator V2 · for ecommerce brands</p>
+      <p class="eyebrow">Profit calculator V2 · for D2C ecom brands</p>
       <h1>Know what a new customer is worth, and what you can afford to pay for one.</h1>
       <p class="lede">Fill in what an order costs you, how your customers behave and what it costs to run the business. The calculator works out what a new customer earns you in 90 days, the most you can pay to win one, your target, and what last month's marketing really did. When you're done, copy the summary and send it to us.</p>
     </div>
@@ -301,15 +307,19 @@ html .eyebrow.eyebrow {
         <legend>What an order is worth</legend>
         <div class="row">
           <label for="aovN">First order value<small>A new customer's average first order. The whole basket, at full price before any discount</small></label>
-          <div class="field"><span class="ad cur">£</span><input id="aovN" type="number" inputmode="decimal" step="any" min="0" placeholder="0.00"></div>
+          <div class="field"><span class="ad cur"></span><input id="aovN" type="number" inputmode="decimal" step="any" min="0" placeholder="0.00"></div>
         </div>
         <div class="row">
           <label for="aovR">Repeat order value<small>A returning customer's average order. Leave blank if it's about the same</small></label>
-          <div class="field"><span class="ad cur">£</span><input id="aovR" type="number" inputmode="decimal" step="any" min="0" placeholder="same"></div>
+          <div class="field"><span class="ad cur"></span><input id="aovR" type="number" inputmode="decimal" step="any" min="0" placeholder="same"></div>
         </div>
         <div class="row">
           <label for="discount">Discounts<small>Share of the full price you give away in discount codes and sales. 0 if you never discount</small></label>
           <div class="field"><input id="discount" type="number" inputmode="decimal" step="any" min="0" placeholder="0"><span class="ad after">%</span></div>
+        </div>
+        <div class="row">
+          <label for="shipIn">Delivery the customer pays<small>Optional. Average delivery charge per order, counting free delivery as 0</small></label>
+          <div class="field"><span class="ad cur"></span><input id="shipIn" type="number" inputmode="decimal" step="any" min="0" placeholder="0.00"></div>
         </div>
         <div class="row">
           <label for="tax">Tax already in that price<small>20% if UK VAT is included. 0 if tax is added at checkout, as in most of the US</small></label>
@@ -321,7 +331,7 @@ html .eyebrow.eyebrow {
         <legend>What a first order costs you to deliver</legend>
         <div class="row">
           <label for="product">Product cost per order<small>What everything in an average first order costs you to make or buy</small></label>
-          <div class="field"><span class="ad cur">£</span><input id="product" type="number" inputmode="decimal" step="any" min="0" placeholder="0.00"></div>
+          <div class="field"><span class="ad cur"></span><input id="product" type="number" inputmode="decimal" step="any" min="0" placeholder="0.00"></div>
         </div>
         <details class="helper" id="unit-help">
           <summary>Sell by the item? Work it out here</summary>
@@ -333,22 +343,30 @@ html .eyebrow.eyebrow {
             </div>
             <div class="row">
               <label for="h-cost">Cost per item<small>Average cost to you</small></label>
-              <div class="field"><span class="ad cur">£</span><input id="h-cost" type="number" inputmode="decimal" step="any" min="0" placeholder="0.00"></div>
+              <div class="field"><span class="ad cur"></span><input id="h-cost" type="number" inputmode="decimal" step="any" min="0" placeholder="0.00"></div>
             </div>
             <p class="res" id="h-res">Fill both to set product cost per order.</p>
           </div>
         </details>
         <div class="row">
+          <label for="freight">Freight to your warehouse<small>Optional. Per order. Leave blank if it's already in your product cost</small></label>
+          <div class="field"><span class="ad cur"></span><input id="freight" type="number" inputmode="decimal" step="any" min="0" placeholder="0.00"></div>
+        </div>
+        <div class="row">
+          <label for="duties">Import duties<small>Optional. Per order. Leave blank if they're already in your product cost</small></label>
+          <div class="field"><span class="ad cur"></span><input id="duties" type="number" inputmode="decimal" step="any" min="0" placeholder="0.00"></div>
+        </div>
+        <div class="row">
           <label for="shipping">Shipping per order<small>Your delivery cost, not what the customer pays</small></label>
-          <div class="field"><span class="ad cur">£</span><input id="shipping" type="number" inputmode="decimal" step="any" min="0" placeholder="0.00"></div>
+          <div class="field"><span class="ad cur"></span><input id="shipping" type="number" inputmode="decimal" step="any" min="0" placeholder="0.00"></div>
         </div>
         <div class="row">
           <label for="packfulfil">Packaging and handling per order<small>Boxes, inserts, pick and pack or 3PL</small></label>
-          <div class="field"><span class="ad cur">£</span><input id="packfulfil" type="number" inputmode="decimal" step="any" min="0" placeholder="0.00"></div>
+          <div class="field"><span class="ad cur"></span><input id="packfulfil" type="number" inputmode="decimal" step="any" min="0" placeholder="0.00"></div>
         </div>
         <div class="row">
           <label for="other">Other costs per order<small>Apps that charge per order, free gifts, customer service</small></label>
-          <div class="field"><span class="ad cur">£</span><input id="other" type="number" inputmode="decimal" step="any" min="0" placeholder="0.00"></div>
+          <div class="field"><span class="ad cur"></span><input id="other" type="number" inputmode="decimal" step="any" min="0" placeholder="0.00"></div>
         </div>
         <div class="row">
           <label for="feePct">Card processing fee<small>What Shopify, Stripe or PayPal keep per sale, usually 2 to 3%</small></label>
@@ -409,7 +427,7 @@ html .eyebrow.eyebrow {
         <p class="src">From <b>Shopify → Analytics</b>, or your website platform's reports. Use the same month for every figure.</p>
         <div class="row">
           <label for="sales">Total sales<small>Everything sold, from every channel</small></label>
-          <div class="field"><span class="ad cur">£</span><input id="sales" type="number" inputmode="decimal" step="any" min="0" placeholder="0"></div>
+          <div class="field"><span class="ad cur"></span><input id="sales" type="number" inputmode="decimal" step="any" min="0" placeholder="0"></div>
         </div>
         <div class="row">
           <label for="orders">Orders</label>
@@ -448,26 +466,26 @@ html .eyebrow.eyebrow {
 
       <fieldset>
         <legend>Running costs per month</legend>
-        <p class="src">Costs you pay every month whatever you sell. Ad spend and creator fees go in part 4, not here.</p>
+        <p class="src">Costs you pay every month whatever you sell. Ads, creator fees and other marketing go in part 4, not here.</p>
         <div class="row">
           <label for="staff">Staff and contractors<small>Wages, freelancers, and what the owners take out</small></label>
-          <div class="field"><span class="ad cur">£</span><input id="staff" type="number" inputmode="decimal" step="any" min="0" placeholder="0"></div>
+          <div class="field"><span class="ad cur"></span><input id="staff" type="number" inputmode="decimal" step="any" min="0" placeholder="0"></div>
         </div>
         <div class="row">
           <label for="rent">Rent, storage and utilities</label>
-          <div class="field"><span class="ad cur">£</span><input id="rent" type="number" inputmode="decimal" step="any" min="0" placeholder="0"></div>
+          <div class="field"><span class="ad cur"></span><input id="rent" type="number" inputmode="decimal" step="any" min="0" placeholder="0"></div>
         </div>
         <div class="row">
           <label for="software">Software and subscriptions<small>Shopify plan, apps, email tools</small></label>
-          <div class="field"><span class="ad cur">£</span><input id="software" type="number" inputmode="decimal" step="any" min="0" placeholder="0"></div>
+          <div class="field"><span class="ad cur"></span><input id="software" type="number" inputmode="decimal" step="any" min="0" placeholder="0"></div>
         </div>
         <div class="row">
           <label for="agency">Agency fees<small>Every agency's monthly fee, including ours</small></label>
-          <div class="field"><span class="ad cur">£</span><input id="agency" type="number" inputmode="decimal" step="any" min="0" placeholder="0"></div>
+          <div class="field"><span class="ad cur"></span><input id="agency" type="number" inputmode="decimal" step="any" min="0" placeholder="0"></div>
         </div>
         <div class="row">
           <label for="overheads">Other running costs<small>Insurance, accountant, bank and loan repayments</small></label>
-          <div class="field"><span class="ad cur">£</span><input id="overheads" type="number" inputmode="decimal" step="any" min="0" placeholder="0"></div>
+          <div class="field"><span class="ad cur"></span><input id="overheads" type="number" inputmode="decimal" step="any" min="0" placeholder="0"></div>
         </div>
       </fieldset>
 
@@ -527,10 +545,10 @@ html .eyebrow.eyebrow {
         <legend>Your target ratio</legend>
         <div class="row">
           <label for="ratio">90-day profit for every {c}1 spent<small>2 when you're pushing for growth. 3 for an established brand</small></label>
-          <div class="field"><input id="ratio" type="number" inputmode="decimal" step="any" min="0" placeholder="2"><span class="ad after">: 1</span></div>
+          <div class="field"><input id="ratio" type="number" inputmode="decimal" step="any" min="0" placeholder="0"><span class="ad after">: 1</span></div>
         </div>
         <div class="presets" role="group" aria-label="Choose a target ratio">
-          <button type="button" data-ratio="2" aria-pressed="true">2:1 Growing</button>
+          <button type="button" data-ratio="2" aria-pressed="false">2:1 Growing</button>
           <button type="button" data-ratio="3" aria-pressed="false">3:1 Established</button>
         </div>
       </fieldset>
@@ -539,7 +557,7 @@ html .eyebrow.eyebrow {
         <legend>Optional: your sales goal</legend>
         <div class="row">
           <label for="goal">Monthly sales goal<small>What you'd like to sell in a month</small></label>
-          <div class="field"><span class="ad cur">£</span><input id="goal" type="number" inputmode="decimal" step="any" min="0" placeholder="0"></div>
+          <div class="field"><span class="ad cur"></span><input id="goal" type="number" inputmode="decimal" step="any" min="0" placeholder="0"></div>
         </div>
       </fieldset>
     </div>
@@ -549,7 +567,7 @@ html .eyebrow.eyebrow {
         <div class="tile target">
           <p class="t-label">Target cost per new customer <b id="t-ratioTag"></b></p>
           <p class="t-num" id="t-cost">—</p>
-          <p class="t-def">The most to spend on ads and creators to win one new customer.</p>
+          <p class="t-def">The most to spend on marketing to win one new customer.</p>
         </div>
         <div class="tile">
           <p class="t-label">Most you can pay <b class="warn">1:1</b></p>
@@ -584,6 +602,15 @@ html .eyebrow.eyebrow {
         <table><tbody id="t-bands"></tbody></table>
       </div>
 
+      <div class="card" id="offer-card">
+        <div class="card-head">
+          <h3>What a discount does</h3>
+          <span class="sub">off your full price</span>
+        </div>
+        <table class="tri"><thead><tr><th>Discount</th><th>Return needed to break even</th><th>Most you can pay per new customer</th></tr></thead><tbody id="t-offers"></tbody></table>
+        <p class="note">Your product and delivery costs stay the same and only the price drops, with tax and card fees worked out again. The return is on the first order alone. The most you can pay counts 90 days of profit, with later orders at your usual price.</p>
+      </div>
+
       <div class="card chart">
         <div class="card-head">
           <h3>Net margin at every ratio</h3>
@@ -606,7 +633,7 @@ html .eyebrow.eyebrow {
   <div class="chapter">
     <span class="num">Part 4</span>
     <h2>What your marketing did last month</h2>
-    <p>Marketing spend is ads plus what you pay creators. Measured against your own store, not Ads Manager, so every new customer counts whichever ad or channel they came through.</p>
+    <p>Marketing spend is ads, what you pay creators and any other marketing. Measured against your own store, not Ads Manager, so every new customer counts whichever ad or channel they came through.</p>
   </div>
 
   <div class="grid">
@@ -615,16 +642,20 @@ html .eyebrow.eyebrow {
         <legend>Marketing spend, last month</legend>
         <div class="row">
           <label for="metaSpend">Meta ads<small>Facebook and Instagram</small></label>
-          <div class="field"><span class="ad cur">£</span><input id="metaSpend" type="number" inputmode="decimal" step="any" min="0" placeholder="0"></div>
+          <div class="field"><span class="ad cur"></span><input id="metaSpend" type="number" inputmode="decimal" step="any" min="0" placeholder="0"></div>
         </div>
         <label class="switch" for="hasGoogle"><span>We also run Google ads<small>Search, Shopping or Performance Max</small></span><input id="hasGoogle" type="checkbox"><span class="track"></span></label>
         <div class="row google-only">
           <label for="googleSpend">Google ads</label>
-          <div class="field"><span class="ad cur">£</span><input id="googleSpend" type="number" inputmode="decimal" step="any" min="0" placeholder="0"></div>
+          <div class="field"><span class="ad cur"></span><input id="googleSpend" type="number" inputmode="decimal" step="any" min="0" placeholder="0"></div>
         </div>
         <div class="row">
           <label for="creators">Creators and influencers<small>Fees paid, plus the cost of product you gift them</small></label>
-          <div class="field"><span class="ad cur">£</span><input id="creators" type="number" inputmode="decimal" step="any" min="0" placeholder="0"></div>
+          <div class="field"><span class="ad cur"></span><input id="creators" type="number" inputmode="decimal" step="any" min="0" placeholder="0"></div>
+        </div>
+        <div class="row">
+          <label for="otherMkt">Other marketing<small>Optional. Such as TikTok ads, content production and events</small></label>
+          <div class="field"><span class="ad cur"></span><input id="otherMkt" type="number" inputmode="decimal" step="any" min="0" placeholder="0"></div>
         </div>
       </fieldset>
 
@@ -633,15 +664,15 @@ html .eyebrow.eyebrow {
         <p class="src">Sales each source claims. Find these in <b>Ads Manager</b>, <span class="google-only"><b>Google Ads</b> and </span><b>Shopify → Sales by channel</b>.</p>
         <div class="row">
           <label for="metaRev">Sales Meta reports<small>Purchase value in Ads Manager</small></label>
-          <div class="field"><span class="ad cur">£</span><input id="metaRev" type="number" inputmode="decimal" step="any" min="0" placeholder="0"></div>
+          <div class="field"><span class="ad cur"></span><input id="metaRev" type="number" inputmode="decimal" step="any" min="0" placeholder="0"></div>
         </div>
         <div class="row google-only">
           <label for="googleRev">Sales Google Ads reports<small>Conversion value</small></label>
-          <div class="field"><span class="ad cur">£</span><input id="googleRev" type="number" inputmode="decimal" step="any" min="0" placeholder="0"></div>
+          <div class="field"><span class="ad cur"></span><input id="googleRev" type="number" inputmode="decimal" step="any" min="0" placeholder="0"></div>
         </div>
         <div class="row">
           <label for="organicRev">Organic sales<small>Unpaid search, social and email</small></label>
-          <div class="field"><span class="ad cur">£</span><input id="organicRev" type="number" inputmode="decimal" step="any" min="0" placeholder="0"></div>
+          <div class="field"><span class="ad cur"></span><input id="organicRev" type="number" inputmode="decimal" step="any" min="0" placeholder="0"></div>
         </div>
       </fieldset>
 
@@ -650,15 +681,15 @@ html .eyebrow.eyebrow {
         <p class="src">A month before the current marketing started, ideally the same month last year so seasons match.</p>
         <div class="row">
           <label for="prevSales">Total sales</label>
-          <div class="field"><span class="ad cur">£</span><input id="prevSales" type="number" inputmode="decimal" step="any" min="0" placeholder="0"></div>
+          <div class="field"><span class="ad cur"></span><input id="prevSales" type="number" inputmode="decimal" step="any" min="0" placeholder="0"></div>
         </div>
         <div class="row">
           <label for="prevNew">New customers</label>
           <div class="field"><input id="prevNew" type="number" inputmode="decimal" step="any" min="0" placeholder="0"></div>
         </div>
         <div class="row">
-          <label for="prevSpend">Total marketing spend<small>Ads plus creators</small></label>
-          <div class="field"><span class="ad cur">£</span><input id="prevSpend" type="number" inputmode="decimal" step="any" min="0" placeholder="0"></div>
+          <label for="prevSpend">Total marketing spend<small>Ads, creators and other marketing</small></label>
+          <div class="field"><span class="ad cur"></span><input id="prevSpend" type="number" inputmode="decimal" step="any" min="0" placeholder="0"></div>
         </div>
       </fieldset>
     </div>
@@ -673,7 +704,7 @@ html .eyebrow.eyebrow {
         <div class="tile">
           <p class="t-label">Cost per new customer</p>
           <p class="t-num" id="s-ncac">—</p>
-          <p class="t-def" id="s-ncacDef">Ads plus creators, divided by new customers.</p>
+          <p class="t-def" id="s-ncacDef">All marketing, divided by new customers.</p>
         </div>
         <div class="tile">
           <p class="t-label">Profit after all costs</p>
@@ -713,7 +744,7 @@ html .eyebrow.eyebrow {
           <h3>Sales Meta likely helped win</h3>
           <div class="presets" role="group" aria-label="How much credit to give">
             <button type="button" data-preset="cautious" aria-pressed="false">Cautious</button>
-            <button type="button" data-preset="balanced" aria-pressed="true">Balanced</button>
+            <button type="button" data-preset="balanced" aria-pressed="false">Balanced</button>
             <button type="button" data-preset="generous" aria-pressed="false">Generous</button>
           </div>
         </div>
@@ -748,10 +779,11 @@ html .eyebrow.eyebrow {
   <details>
     <summary>How these numbers are worked out</summary>
     <div class="notes">
-      <p>Costs fall into three buckets. <b>Delivery</b>: product, shipping, packaging, fees and refunds, which sit inside the profit on each order. <b>Marketing</b>: ads and creators, which make up the cost per new customer. <b>Running costs</b>: staff, rent, software and agency fees, which are paid from the gap between the two.</p>
-      <p><code>Profit on an order = full price − discounts − tax in the price − refunds − product − shipping − packaging − other costs − card fees</code>. Discounts come off the full price before anything else, so the break-even ROAS is worked out on what customers actually pay. Refunded orders lose their revenue and the product goes back into stock, but delivery, packaging and card fees are not recovered. A repeat order's product cost is scaled to its size.</p>
+      <p>Costs fall into three buckets. <b>Delivery</b>: product, freight, duties, shipping, packaging, fees and refunds, which sit inside the profit on each order. <b>Marketing</b>: ads, creators and other marketing, which make up the cost per new customer. <b>Running costs</b>: staff, rent, software and agency fees, which are paid from the gap between the two.</p>
+      <p><code>Profit on an order = full price − discounts + delivery the customer pays − tax in the price − refunds − product − freight − import duties − shipping − packaging − other costs − card fees</code>. Discounts come off the full price before anything else, so the break-even ROAS is worked out on what customers actually pay. Refunded orders lose their revenue and the product goes back into stock, but delivery, packaging and card fees are not recovered. A repeat order's product, freight and duty costs are scaled to its size.</p>
+      <p><code>Return needed to break even = what the customer pays ÷ profit on the order</code>. The discount table takes each discount off your full price in place of your usual one, keeps every other cost the same and works out tax, refunds and card fees on the lower price.</p>
       <p><code>90-day profit per new customer = profit on a first order + profit on a repeat order × share who buy again within 90 days × orders each of them places</code>. The 12-month figure works the same way.</p>
-      <p><code>Cost per new customer = (ad spend + creator fees) ÷ new customers</code>. Only first-time buyers count. All marketing spend is loaded onto them, because winning new customers is what it's for.</p>
+      <p><code>Cost per new customer = (ad spend + creator fees + other marketing) ÷ new customers</code>. Only first-time buyers count. All marketing spend is loaded onto them, because winning new customers is what it's for.</p>
       <p><code>Ratio = 90-day profit per new customer ÷ cost per new customer</code>. At 1:1 each customer only pays for their own marketing, with nothing left for running costs. At 2:1 half of each customer's profit goes on winning them. At 3:1 a third does.</p>
       <p><code>Target cost per new customer = 90-day profit per new customer ÷ target ratio</code>.</p>
       <p><code>Running costs share = monthly running costs ÷ last month's sales after tax and refunds</code>. Each new customer's 90 days of orders carry that share. <code>Ratio that covers running costs = 90-day profit ÷ (90-day profit − running costs share × 90-day sales)</code>.</p>
@@ -778,24 +810,27 @@ html .eyebrow.eyebrow {
 <script>
 (function(){
   const $ = id => document.getElementById(id);
-  const IDS = ['aovN','aovR','discount','tax','product','shipping','packfulfil','other','feePct','returns',
+  const IDS = ['aovN','aovR','discount','shipIn','tax','product','freight','duties','shipping','packfulfil','other','feePct','returns',
     'sales','orders','newCust','retRate','rr90','k90','rr12','k12','staff','rent','software','agency','overheads','ptax',
-    'ratio','goal','metaSpend','googleSpend','creators','metaRev','googleRev','organicRev','prevSales','prevNew','prevSpend'];
-  const EXAMPLE = {aovN:52, aovR:60, discount:10, tax:20, product:11.5, shipping:3.95, packfulfil:1.8, other:0.4, feePct:2.2, returns:4,
+    'ratio','goal','metaSpend','googleSpend','creators','otherMkt','metaRev','googleRev','organicRev','prevSales','prevNew','prevSpend'];
+  const EXAMPLE = {aovN:52, aovR:60, discount:10, shipIn:1.5, tax:20, product:11.5, freight:0.4, duties:0.2, shipping:3.95, packfulfil:1.8, other:0.4, feePct:2.2, returns:4,
     sales:62000, orders:1080, newCust:720, retRate:33, rr90:24, k90:1.2, rr12:42, k12:1.8,
     staff:3500, rent:500, software:400, agency:2000, overheads:400, ptax:25, ratio:2, goal:90000,
-    metaSpend:12000, googleSpend:'', creators:1200, metaRev:31500, googleRev:'', organicRev:8200,
+    metaSpend:12000, googleSpend:'', creators:1200, otherMkt:300, metaRev:31500, googleRev:'', organicRev:8200,
     prevSales:31000, prevNew:310, prevSpend:4500, hasGoogle:false};
   const BLANK = Object.fromEntries(IDS.map(id => [id, '']));
-  BLANK.ratio = 2; BLANK.hasGoogle = false;
+  BLANK.hasGoogle = false;
+  // From this ratio up there is room to spend more. Same point as the "Scale up" zone in client reports.
+  const SPEND_MORE = 3, OFFERS = [10, 15, 20, 25, 30];
   const PRESETS = {
     cautious: {google: .10, organic: .05, none: .20},
     balanced: {google: .20, organic: .10, none: .35},
     generous: {google: .30, organic: .20, none: .50},
   };
-  let isExample = false, preset = 'balanced';
+  let isExample = false, preset = null;
 
   const cur = () => $('currency').value;
+  const one = () => cur() ? cur() + '1' : '£1 or $1';
   const n = id => { const v = parseFloat($(id).value); return isFinite(v) ? v : 0; };
   const has = id => $(id).value.trim() !== '' && isFinite(parseFloat($(id).value));
   const ok = v => v != null && isFinite(v);
@@ -803,7 +838,7 @@ html .eyebrow.eyebrow {
   const signed = (v, dp = 0) => ok(v) ? (v < 0 ? '−' : '+') + cur() + Math.abs(v).toLocaleString('en-GB', {minimumFractionDigits: dp, maximumFractionDigits: dp}) : '—';
   const count = v => ok(v) ? Math.round(v).toLocaleString('en-GB') : '—';
   const xs = v => ok(v) ? v.toFixed(2) + '×' : '—';
-  const pct = (v, dp = 1) => ok(v) ? (v * 100).toFixed(dp) + '%' : '—';
+  const pct = (v, dp = 1) => ok(v) ? (v < 0 ? '−' : '') + Math.abs(v * 100).toFixed(dp) + '%' : '—';
   const rt = v => ok(v) ? v.toFixed(2) + ':1' : '—';
 
   function fill(vals){
@@ -817,17 +852,19 @@ html .eyebrow.eyebrow {
     // Order values are typed at full price. Everything below runs on what the customer actually pays.
     const disc = Math.min(n('discount'), 99) / 100;
     const aovListN = n('aovN'), aovListR = has('aovR') ? n('aovR') : aovListN;
-    const aovN = aovListN * (1 - disc), aovR = aovListR * (1 - disc);
+    const shipIn = n('shipIn'), landed = {product: n('product'), freight: n('freight'), duties: n('duties')};
     const tax = n('tax') / 100, r = Math.min(n('returns'), 100) / 100, fee = n('feePct') / 100;
     const shipping = n('shipping'), packfulfil = n('packfulfil'), other = n('other');
-    const order = v => {
-      const net = v / (1 + tax), taxAmt = v - net, refunds = net * r, netRev = net - refunds;
-      const product = aovN > 0 ? n('product') * (v / aovN) * (1 - r) : 0, fees = v * fee;
-      return {v, disc: disc < 1 ? v / (1 - disc) - v : 0, taxAmt, refunds, netRev, product, shipping, packfulfil, other, fees,
-        cm: netRev - product - shipping - packfulfil - other - fees};
+    // One order: the goods at the price paid, plus any delivery charge. size scales the product costs for repeat orders.
+    const order = (goods, full, size) => {
+      const v = goods + shipIn, net = v / (1 + tax), taxAmt = v - net, refunds = net * r, netRev = net - refunds;
+      const stock = c => c * size * (1 - r), product = stock(landed.product), freight = stock(landed.freight), duties = stock(landed.duties), fees = v * fee;
+      return {v, disc: full - goods, taxAmt, refunds, netRev, product, freight, duties, shipping, packfulfil, other, fees,
+        cm: netRev - product - freight - duties - shipping - packfulfil - other - fees};
     };
-    const first = order(aovN), rep = order(aovR);
-    const valid = aovN > 0 && first.netRev > 0;
+    const first = order(aovListN * (1 - disc), aovListN, 1), rep = order(aovListR * (1 - disc), aovListR, aovListN > 0 ? aovListR / aovListN : 0);
+    const aovN = first.v, aovR = rep.v;
+    const valid = aovListN > 0 && first.netRev > 0;
     const beRoas1 = valid && first.cm > 0 ? aovN / first.cm : null;
 
     // Customers coming back
@@ -838,6 +875,10 @@ html .eyebrow.eyebrow {
     const r90 = valid ? first.netRev + rep90 * rep.netRev : null;
     const g90 = aovN + rep90 * aovR;
     const p12 = valid && ok(rep12) ? first.cm + rep12 * rep.cm : null;
+
+    // What a bigger discount does to a first order. Later orders stay at the usual price.
+    const offerAt = (d, now) => { const o = order(aovListN * (1 - d), aovListN, 1); return {d, now: !!now, v: o.v, cm: o.cm, be: o.cm > 0 ? o.v / o.cm : null, max: o.cm + rep90 * rep.cm}; };
+    const offers = valid ? [offerAt(disc, true)].concat(OFFERS.map(d => offerAt(d / 100))) : [];
 
     // Store last month and running costs
     const sales = n('sales'), orders = n('orders'), newCust = n('newCust');
@@ -860,14 +901,16 @@ html .eyebrow.eyebrow {
     const repSales = hasMonth ? sales - newSales : 0;
     const C = hasMonth ? newSales * first.cm / aovN + repSales * (aovR > 0 ? rep.cm / aovR : 0) : null;
     const NR = hasMonth ? newSales * first.netRev / aovN + repSales * (aovR > 0 ? rep.netRev / aovR : 0) : null;
+    // Last month's total for one of the costs that sit inside an order
+    const inMonth = key => hasMonth ? newSales * first[key] / aovN + repSales * (aovR > 0 ? rep[key] / aovR : 0) : null;
     const storeAov = sales > 0 && orders > 0 ? sales / orders : null;
     const expAov = orders > 0 && newCust > 0 && newCust <= orders ? (newCust * aovN + (orders - newCust) * aovR) / orders : null;
     const retSales = hasMonth && newCust > 0 ? repSales : null;
 
     // Marketing last month
     const hasGoogle = $('hasGoogle').checked;
-    const metaSpend = n('metaSpend'), googleSpend = hasGoogle ? n('googleSpend') : 0, creators = n('creators');
-    const adSpend = metaSpend + googleSpend, mkt = adSpend + creators;
+    const metaSpend = n('metaSpend'), googleSpend = hasGoogle ? n('googleSpend') : 0, creators = n('creators'), otherMkt = n('otherMkt');
+    const adSpend = metaSpend + googleSpend, mkt = adSpend + creators + otherMkt;
     const ncac = mkt > 0 && newCust > 0 ? mkt / newCust : null;
     const actRatio = ok(ncac) && ok(p90) ? p90 / ncac : null;
     const roas = sales > 0 && adSpend > 0 ? sales / adSpend : null;
@@ -881,6 +924,7 @@ html .eyebrow.eyebrow {
       else if (ok(minRatio) && actRatio < minRatio) state = 'bad';
       else if (!ok(minRatio) && running > 0 && f != null) state = 'bad';
       else if (ratio && actRatio < ratio) state = 'warn';
+      else if (!ratio && actRatio < SPEND_MORE) state = 'idle';
       else state = 'good';
     }
 
@@ -889,7 +933,7 @@ html .eyebrow.eyebrow {
     const metaRoas = metaSpend > 0 && metaRev > 0 ? metaRev / metaSpend : null;
     const googleRoas = googleSpend > 0 && googleRev > 0 ? googleRev / googleSpend : null;
     const claimed = metaRev + googleRev + organicRev, uncredited = sales - claimed, noneRev = Math.max(0, uncredited);
-    const rates = PRESETS[preset];
+    const rates = PRESETS[preset] || {google: 0, organic: 0, none: 0};
     const assistGoogle = googleRev * rates.google, assistOrganic = organicRev * rates.organic, assistNone = noneRev * rates.none;
     const assisted = assistGoogle + assistOrganic + assistNone;
     const assistRoas = p => { const q = PRESETS[p]; return metaSpend > 0 && metaRev > 0 ? (metaRev + googleRev * q.google + organicRev * q.organic + noneRev * q.none) / metaSpend : null; };
@@ -908,7 +952,7 @@ html .eyebrow.eyebrow {
     }
 
     const prevSales = n('prevSales'), prevNew = n('prevNew'), prevSpend = n('prevSpend');
-    return {aovN, aovR, aovListN, disc, tax, r, first, rep, valid, beRoas1, hasRr90, hasRr12, rep90, rep12, p90, r90, g90, p12,
+    return {aovN, aovR, aovListN, shipIn, offers, inMonth, otherMkt, disc, tax, r, first, rep, valid, beRoas1, hasRr90, hasRr12, rep90, rep12, p90, r90, g90, p12,
       sales, orders, newCust, running, ptax, monthNet, f, coverCost, minRatio, ratio, tCost, tMargin, tNewRoas,
       hasMonth, newSales, repSales, C, NR, storeAov, expAov, retSales,
       hasGoogle, metaSpend, googleSpend, creators, adSpend, mkt, ncac, actRatio, roas, profitPre, profit, profitAfterTax, state,
@@ -933,13 +977,13 @@ html .eyebrow.eyebrow {
   function render(){
     const k = compute();
     document.querySelectorAll('.cur').forEach(e => e.textContent = cur());
-    document.querySelectorAll('[data-c]').forEach(e => e.innerHTML = e.dataset.c.replace(/\{c\}/g, cur()));
+    document.querySelectorAll('[data-c]').forEach(e => e.innerHTML = e.dataset.c.replace(/\{c\}1/g, one()));
     $('example-chip').hidden = !isExample;
     $('inputs').classList.toggle('no-google', !k.hasGoogle);
     const hu = n('h-units'), hc = n('h-cost');
     $('h-res').textContent = hu > 0 && hc > 0 ? hu + ' × ' + money(hc) + ' = ' + money(hu * hc) + ' per order, added above.' : 'Fill both to set product cost per order.';
     document.querySelectorAll('[data-ratio]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.ratio === k.ratio)));
-    renderOrder(k); renderBreakdown(k); renderCustomers(k); renderTarget(k); renderChart(k); renderGoal(k); renderMonth(k); renderPL(k); renderCredit(k); renderAssist(k); renderBefore(k);
+    renderOrder(k); renderBreakdown(k); renderCustomers(k); renderTarget(k); renderOffers(k); renderChart(k); renderGoal(k); renderMonth(k); renderPL(k); renderCredit(k); renderAssist(k); renderBefore(k);
     $('d-t').textContent = money(k.tCost); $('d-s').textContent = money(k.ncac); $('d-r').textContent = rt(k.actRatio);
   }
 
@@ -963,11 +1007,12 @@ html .eyebrow.eyebrow {
   }).join('');
 
   function renderBreakdown(k){
-    const bar = $('bar'), split = $('split'), o = k.first, base = k.aovListN;
+    const bar = $('bar'), split = $('split'), o = k.first, base = k.aovListN + k.shipIn;
     if (!k.valid) { bar.innerHTML = ''; split.innerHTML = '<p class="empty">Enter a first order value and costs to see the breakdown.</p>'; $('bd-title').textContent = "Where a first order's money goes"; $('bd-sub').textContent = ''; return; }
-    $('bd-title').textContent = 'Where every ' + money(base) + ' first order goes';
+    $('bd-title').textContent = 'Where every ' + money(base) + ' first order goes' + (k.shipIn > 0 ? ', delivery included' : '');
     const costs = [
       ['Discounts', o.disc, '#2F3B35'], ['Tax', o.taxAmt, 'hatch'], ['Refunds', o.refunds, '#3A4741'], ['Product', o.product, '#5A6A61'],
+      ['Freight to your warehouse', o.freight, '#64756B'], ['Import duties', o.duties, '#6F8076'],
       ['Shipping', o.shipping, '#7C8D83'], ['Packaging and handling', o.packfulfil, '#9FAAA1'], ['Other costs', o.other, '#B3BCB3'], ['Card processing', o.fees, '#C7CEC4'],
     ];
     const costSum = costs.reduce((s, c) => s + c[1], 0);
@@ -1049,19 +1094,31 @@ html .eyebrow.eyebrow {
     }
     $('t-ladder').innerHTML = rows;
 
+    // Same four zones as the client reports
     const bands = [
-      [0, 1, 'Below 1:1', 'Each new customer costs more than they bring in. Cut back and fix efficiency.'],
-      [1, 2, '1:1 to 2:1', 'At 1:1 each customer just pays for their own marketing, with nothing left for running costs. Get more efficient before scaling.'],
-      [2, 3, '2:1 to 3:1', 'At 2:1 half of each customer\'s profit goes on winning them. Aggressive, for growing. Scale if stock and cash allow.'],
-      [3, 3.5, 'Around 3:1', 'A third goes on winning them. Conservative, fine for an established brand. Scale if stock and cash allow.'],
-      [3.5, Infinity, 'Above 3:1', 'Very efficient, but probably under-spending. Too few new customers to grow. Spend more.'],
+      [0, 1, 'Below 1:1', 'Unprofitable. Each new customer costs more than they bring in. Cut back and fix efficiency.'],
+      [1, 2, '1:1 to 2:1', 'Aggressive. At 1:1 each customer just pays for their own marketing, with nothing left for running costs. Get more efficient before scaling.'],
+      [2, SPEND_MORE, '2:1 to 3:1', 'Golden. A third to a half of each customer\'s profit goes on winning them. A healthy place to grow. Scale if stock and cash allow.'],
+      [SPEND_MORE, Infinity, 'Above 3:1', 'Scale up. Very efficient, but probably under-spending, so too few new customers to grow. Spend more.'],
     ];
     const at = v => ok(v) ? bands.findIndex(b => v >= b[0] && v < b[1]) : -1;
     const tAt = at(k.ratio), sAt = at(k.actRatio);
     $('t-bands').innerHTML = bands.map((b, i) => {
-      const cost = b[0] === 0 ? 'over ' + money(k.p90) : b[1] === Infinity ? 'under ' + money(k.p90 / 3.5) : money(k.p90 / b[1]) + ' to ' + money(k.p90 / b[0]);
+      const cost = b[0] === 0 ? 'over ' + money(k.p90) : b[1] === Infinity ? 'under ' + money(k.p90 / SPEND_MORE) : money(k.p90 / b[1]) + ' to ' + money(k.p90 / b[0]);
       const tags = (i === tAt ? ' <span class="pos-v">· your target</span>' : '') + (i === sAt ? ' <span style="color:var(--amber)">· last month</span>' : '');
       return row('<b>' + b[2] + '</b>' + tags, cost, b[3]);
+    }).join('');
+  }
+
+  function renderOffers(k){
+    $('offer-card').hidden = !k.valid;
+    const now = k.offers[0];
+    $('t-offers').innerHTML = k.offers.map(o => {
+      const label = o.now ? 'Now' : Math.round(o.d * 100) + '% off';
+      const harder = !o.now && ok(o.be) && ok(now.be) ? o.be / now.be - 1 : null;
+      const cells = !ok(o.be) ? '<td class="lose" colspan="2">Loses money on every order</td>'
+        : '<td>' + xs(o.be) + (ok(harder) && Math.abs(harder) >= .005 ? '<small>' + pct(Math.abs(harder), 0) + (harder > 0 ? ' higher' : ' lower') + ' than now</small>' : '') + '</td><td>' + (o.max > 0 ? money(o.max) : 'Nothing left') + '</td>';
+      return '<tr class="' + (o.now ? 'now' : '') + '"><td>' + label + '<small>' + (o.now ? (o.d > 0 ? +(o.d * 100).toFixed(1) + '% off on average. ' : 'No discount. ') : '') + 'Customer pays ' + money(o.v) + '</small></td>' + cells + '</tr>';
     }).join('');
   }
 
@@ -1104,7 +1161,7 @@ html .eyebrow.eyebrow {
     let marks = dot('m-p', 1, 5.5);
     if (ok(k.minRatio)) marks += dot('m-be', k.minRatio, 5.5);
     if (k.ratio) marks += dot('m-t', k.ratio, 5.5);
-    const stColor = {bad: 'var(--red)', warn: 'var(--amber)', good: 'var(--green)'}[k.state];
+    const stColor = {bad: 'var(--red)', warn: 'var(--amber)', good: 'var(--green)', idle: 'var(--sage)'}[k.state];
     if (ok(k.actRatio) && stColor) marks += dot('m-c', k.actRatio, 6.5, 'stroke:' + stColor);
     const xh = '<g id="xh" visibility="hidden"><line class="xh" id="xh-l" y1="' + T + '" y2="' + (T + ph) + '"/><circle class="xd" id="xh-d" r="4"/></g>';
     chartState = {k, L, pw, T, ph, W, x0, x1, cy};
@@ -1128,7 +1185,7 @@ html .eyebrow.eyebrow {
     if (!G) return;
     $('goal-title').textContent = 'What ' + money(G.goal, 0) + ' a month takes';
     let rows = row('New customers needed each month', count(G.goalNew), 'At a ' + money(k.aovN) + ' first order');
-    rows += row('Marketing budget at your target', money(G.budget, 0), count(G.goalNew) + ' × ' + money(k.tCost) + ' per new customer, ads plus creators', 'total');
+    rows += row('Marketing budget at your target', money(G.budget, 0), count(G.goalNew) + ' × ' + money(k.tCost) + ' per new customer, all marketing', 'total');
     rows += row('Monthly profit after all costs', colour(G.gProfit, money(G.gProfit, 0)), ok(G.gMargin) ? pct(G.gMargin, 0) + ' net margin, before tax on profit' : '');
     if (k.ptax > 0) rows += row('After tax on profit', colour(G.gAfterTax, money(G.gAfterTax, 0)), '', 'sub');
     $('t-goal').innerHTML = rows;
@@ -1139,10 +1196,10 @@ html .eyebrow.eyebrow {
     bigR($('s-ratio'), k.actRatio);
     const tag = $('s-ratioTag');
     tag.className = {good: '', warn: 'warn', bad: 'bad', idle: ''}[k.state];
-    tag.textContent = ok(k.actRatio) ? ({good: k.actRatio >= 3.5 ? 'room to spend more' : 'on target', warn: 'below target', bad: k.actRatio < 1 ? 'below 1:1' : 'not covering costs', idle: ''}[k.state]) : '';
-    $('s-ratioDef').textContent = ok(k.actRatio) ? 'Every ' + cur() + '1 spent winning a new customer brought back ' + money(k.actRatio) + ' of profit within 90 days.' : '90-day profit per new customer ÷ cost per new customer.';
+    tag.textContent = ok(k.actRatio) ? ({good: k.actRatio >= SPEND_MORE ? 'room to spend more' : 'on target', warn: 'below target', bad: k.actRatio < 1 ? 'below 1:1' : 'not covering costs', idle: ''}[k.state]) : '';
+    $('s-ratioDef').textContent = ok(k.actRatio) ? 'Every ' + one() + ' spent winning a new customer brought back ' + money(k.actRatio) + ' of profit within 90 days.' : '90-day profit per new customer ÷ cost per new customer.';
     bigMoney($('s-ncac'), k.ncac);
-    $('s-ncacDef').textContent = ok(k.ncac) ? money(k.mkt, 0) + (k.creators > 0 ? ' on ads and creators' : ' on ads') + ' ÷ ' + count(k.newCust) + ' new customers' + (ok(k.tCost) ? '. Target ' + money(k.tCost) + '.' : '.') : 'Ads plus creators, divided by new customers.';
+    $('s-ncacDef').textContent = ok(k.ncac) ? money(k.mkt, 0) + (k.mkt > k.adSpend ? ' on all marketing' : ' on ads') + ' ÷ ' + count(k.newCust) + ' new customers' + (ok(k.tCost) ? '. Target ' + money(k.tCost) + '.' : '.') : 'All marketing, divided by new customers.';
     bigMoney($('s-profit'), k.profit, 0);
     $('s-profitDef').textContent = ok(k.profit) && k.ptax > 0 ? money(k.profitAfterTax, 0) + ' after tax on profit. After delivery, marketing and running costs.' : 'Last month, after delivery, marketing and running costs. Before tax on profit.';
     bigX($('s-roas'), k.roas);
@@ -1159,9 +1216,10 @@ html .eyebrow.eyebrow {
     if (k.state === 'bad' && k.actRatio < 1) tail = 'New customers cost more than they bring in. Fix efficiency before spending more.';
     else if (k.state === 'bad') tail = 'That covers the marketing but not your running costs, which need at least ' + rt(k.minRatio) + '.';
     else if (k.state === 'warn') tail = 'Bringing cost per new customer down to ' + money(k.tCost) + ' hits the target.';
-    else if (k.actRatio >= 3.5) tail = 'Very efficient. You can likely spend more to win more customers, if stock and cash allow.';
+    else if (k.state === 'idle') tail = 'Choose a target ratio in part 3 to see how that compares.';
+    else if (k.actRatio >= SPEND_MORE) tail = 'Very efficient. You can likely spend more to win more customers, if stock and cash allow.';
     else tail = 'On target. Room to scale, if stock and cash allow.';
-    pill.textContent = {good: k.actRatio >= 3.5 ? 'Spend more' : 'On target', warn: 'Below target', bad: k.actRatio < 1 ? 'Below 1:1' : 'Costs not covered'}[k.state];
+    pill.textContent = {idle: 'No target yet', good: k.actRatio >= SPEND_MORE ? 'Spend more' : 'On target', warn: 'Below target', bad: k.actRatio < 1 ? 'Below 1:1' : 'Costs not covered'}[k.state];
     txt.innerHTML = lead + tail;
   }
 
@@ -1169,18 +1227,21 @@ html .eyebrow.eyebrow {
     const box = $('pl');
     $('pl-sub').textContent = k.hasMonth ? money(k.sales, 0) + ' total sales' : '';
     if (!k.hasMonth || !(k.mkt > 0)) { box.innerHTML = '<p class="empty">Add last month\'s sales in part 2 and your marketing spend to see the month\'s profit.</p>'; return; }
-    const delivery = k.NR - k.C, taxRef = k.sales - k.NR;
-    let rows = row('Total sales', money(k.sales, 0), ok(k.retSales) ? money(k.newSales, 0) + ' from new customers\' first orders, ' + money(k.repSales, 0) + ' from repeat orders' : '');
-    rows += row('Tax and refunds', money(-taxRef, 0), '', 'sub');
-    rows += row('Product, delivery and fees', money(-delivery, 0), '', 'sub');
-    rows += row('Profit before marketing', money(k.C, 0), pct(k.C / k.sales, 0) + ' of sales', 'total');
-    rows += row('Ads', money(-k.adSpend, 0), '', 'sub');
-    if (k.creators > 0) rows += row('Creators and influencers', money(-k.creators, 0), '', 'sub');
-    rows += row('Profit after marketing', colour(k.profitPre, money(k.profitPre, 0)), '', 'total');
-    rows += row('Running costs', money(-k.running, 0), 'Staff, rent, software, agency fees and the rest', 'sub');
-    rows += row('Profit after all costs', colour(k.profit, money(k.profit, 0)), k.NR > 0 ? pct(k.profit / k.NR, 0) + ' net margin' : '', 'total');
-    if (k.ptax > 0 && k.profit > 0) rows += row('After tax on profit', money(k.profitAfterTax, 0), pct(k.ptax, 0) + ' tax', 'sub');
-    box.innerHTML = '<table><tbody>' + rows + '</tbody></table>' + (ok(k.retSales) && k.repSales > 0 && k.state !== 'idle'
+    // Every line shows its share of total sales
+    const line = (label, v, note, cls, show) => '<tr class="' + (cls || '') + '"><td>' + label + (note ? '<small>' + note + '</small>' : '') + '</td><td>' + (show || money(v, 0)) + '</td><td>' + (v < 0 ? '−' : '') + pct(Math.abs(v) / k.sales) + '</td></tr>';
+    const cost = (label, v) => v > 0 ? line(label, -v, '', 'sub') : '';
+    const sum = (label, v, note) => line(label, v, note, 'total', colour(v, money(v, 0)));
+    let rows = line('Total sales', k.sales, ok(k.retSales) ? money(k.newSales, 0) + ' from new customers\' first orders, ' + money(k.repSales, 0) + ' from repeat orders' : '');
+    rows += [['Tax in the price', 'taxAmt'], ['Refunds', 'refunds'], ['Product', 'product'], ['Freight to your warehouse', 'freight'], ['Import duties', 'duties'], ['Shipping', 'shipping'],
+      ['Packaging and handling', 'packfulfil'], ['Other costs per order', 'other'], ['Card processing', 'fees']].map(c => cost(c[0], k.inMonth(c[1]))).join('');
+    rows += line('Profit before marketing', k.C, '', 'total');
+    rows += cost('Meta ads', k.metaSpend) + cost('Google ads', k.googleSpend) + cost('Creators and influencers', k.creators) + cost('Other marketing', k.otherMkt);
+    rows += sum('Profit after marketing', k.profitPre);
+    rows += k.running > 0 ? cost('Staff and contractors', n('staff')) + cost('Rent, storage and utilities', n('rent')) + cost('Software and subscriptions', n('software')) + cost('Agency fees', n('agency')) + cost('Other running costs', n('overheads'))
+      : line('Running costs', 0, 'None entered in part 2', 'sub');
+    rows += sum('Profit after all costs', k.profit, k.NR > 0 ? pct(k.profit / k.NR, 0) + ' net margin, on sales after tax and refunds' : '');
+    if (k.ptax > 0 && k.profit > 0) rows += line('After tax on profit', k.profitAfterTax, pct(k.ptax, 0) + ' tax', 'sub');
+    box.innerHTML = '<table class="tri"><thead><tr><th>Last month</th><th>Amount</th><th>Share of sales</th></tr></thead><tbody>' + rows + '</tbody></table>' + (ok(k.retSales) && k.repSales > 0 && ok(k.actRatio)
       ? '<p class="note">' + pct(k.repSales / k.sales, 0) + ' of sales came from repeat orders, mostly customers won in earlier months. A month can look profitable on their back while new customers cost too much, which is why the ratio, not this month\'s profit, is the number to run marketing on.</p>' : '');
   }
 
@@ -1219,6 +1280,7 @@ html .eyebrow.eyebrow {
       box.innerHTML = '<p class="empty">Add Meta spend and the sales Meta reports to estimate the extra sales Meta helped win without getting the credit.</p>';
       return;
     }
+    if (!preset) { box.innerHTML = '<p class="empty">Choose cautious, balanced or generous above to see the estimate.</p>'; return; }
     const withAssist = k.metaRev + k.assisted, roasA = withAssist / k.metaSpend;
     const rest = Math.max(0, k.sales - withAssist), total = Math.max(k.sales, withAssist);
     const items = [['Credited to Meta in Ads Manager', k.metaRev, 'var(--green)'], ['Likely helped by Meta, not credited', k.assisted, 'hatch-g'], ['Everything else', rest, '#3A4741']];
@@ -1272,8 +1334,11 @@ html .eyebrow.eyebrow {
       'First order value: ' + inMoney('aovN'),
       'Repeat order value: ' + inMoney('aovR'),
       'Discounts: ' + inPct('discount'),
+      'Delivery the customer pays per order: ' + inMoney('shipIn'),
       'Tax already in the price: ' + inPct('tax'),
       'Product cost per first order: ' + inMoney('product'),
+      'Freight to the warehouse per order: ' + inMoney('freight'),
+      'Import duties per order: ' + inMoney('duties'),
       'Shipping per order: ' + inMoney('shipping'),
       'Packaging and handling per order: ' + inMoney('packfulfil'),
       'Other costs per order: ' + inMoney('other'),
@@ -1299,7 +1364,7 @@ html .eyebrow.eyebrow {
       'Meta ad spend: ' + inMoney('metaSpend'),
       'Runs Google ads: ' + ($('hasGoogle').checked ? 'yes' : 'no'));
     if ($('hasGoogle').checked) L.push('Google ad spend: ' + inMoney('googleSpend'));
-    L.push('Creators and influencers: ' + inMoney('creators'), 'Sales Meta reports: ' + inMoney('metaRev'));
+    L.push('Creators and influencers: ' + inMoney('creators'), 'Other marketing: ' + inMoney('otherMkt'), 'Sales Meta reports: ' + inMoney('metaRev'));
     if ($('hasGoogle').checked) L.push('Sales Google Ads reports: ' + inMoney('googleRev'));
     L.push('Organic sales: ' + inMoney('organicRev'),
       'A month before: sales ' + inMoney('prevSales') + ', new customers ' + inNum('prevNew') + ', marketing spend ' + inMoney('prevSpend'),
@@ -1312,9 +1377,13 @@ html .eyebrow.eyebrow {
       if (ok(k.coverCost)) L.push('Most you can pay and still cover running costs: ' + money(k.coverCost) + (ok(k.minRatio) ? ' (ratio ' + rt(k.minRatio) + ')' : ''));
       if (ok(k.tCost)) L.push('Target cost per new customer at ' + rt(k.ratio) + ': ' + money(k.tCost) + (ok(k.tMargin) ? ', about ' + pct(k.tMargin, 0) + ' net margin' : ''));
     }
+    if (k.offers.length) {
+      L.push('', 'What a discount does (return needed to break even, most you can pay for a new customer)');
+      k.offers.filter(o => !o.now).forEach(o => L.push(Math.round(o.d * 100) + '% off: ' + (ok(o.be) ? xs(o.be) + ', ' + (o.max > 0 ? money(o.max) : 'nothing left') : 'loses money on every order')));
+    }
     if (ok(k.actRatio)) {
       L.push('', 'Last month');
-      L.push('Cost per new customer: ' + money(k.ncac) + ' (' + money(k.mkt, 0) + ' ads and creators ÷ ' + count(k.newCust) + ' new customers)');
+      L.push('Cost per new customer: ' + money(k.ncac) + ' (' + money(k.mkt, 0) + ' marketing ÷ ' + count(k.newCust) + ' new customers)');
       L.push('Ratio: ' + rt(k.actRatio) + (k.ratio ? ' against a ' + rt(k.ratio) + ' target' : ''));
     }
     if (ok(k.roas)) L.push('Store ROAS: ' + xs(k.roas) + (k.metaRoas ? ' (Meta Ads Manager reports ' + xs(k.metaRoas) + ')' : ''));
@@ -1352,6 +1421,7 @@ html .eyebrow.eyebrow {
 
   function missingList(){
     const out = [];
+    if (!cur()) out.push({id: 'currency', label: 'Currency, at the top of the page'});
     REQUIRED.forEach(([id, label]) => { if (!has(id)) out.push({id, label}); });
     if (!RUNNING.some(has)) out.push({id: 'staff', label: 'Monthly running costs (staff, rent, software, agency or other; enter 0 if none)'});
     if (has('aovN') && n('aovN') <= 0) out.push({id: 'aovN', label: 'First order value must be more than 0'});
@@ -1474,8 +1544,8 @@ html .eyebrow.eyebrow {
     if (t) { const r = t.getBoundingClientRect(); showTip(t.dataset.tip, r.left + r.width / 2, r.top); } else hideTip();
   });
   $('currency').addEventListener('change', render);
-  $('btn-example').addEventListener('click', () => { fill(EXAMPLE); isExample = true; render(); });
-  $('btn-clear').addEventListener('click', () => { fill(BLANK); isExample = false; render(); $('aovN').focus(); });
+  $('btn-example').addEventListener('click', () => { fill(EXAMPLE); if (!cur()) $('currency').value = '£'; preset = 'balanced'; isExample = true; render(); });
+  $('btn-clear').addEventListener('click', () => { fill(BLANK); $('currency').value = ''; preset = null; isExample = false; render(); $('aovN').focus(); });
   $('btn-copy').addEventListener('click', copy);
 
   fill(BLANK); render();
